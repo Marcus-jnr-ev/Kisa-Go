@@ -211,6 +211,10 @@ export interface Database {
         Args: Record<PropertyKey, never>;
         Returns: number;
       };
+      get_tournament_material_for_generation: {
+        Args: { p_tournament_id: string };
+        Returns: { storage_path: string; generation_status: string };
+      };
       coin_purchase_credit_ready: {
         Args: Record<PropertyKey, never>;
         Returns: boolean;

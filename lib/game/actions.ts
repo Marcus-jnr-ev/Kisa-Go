@@ -176,15 +176,16 @@ export const getSignedUploadUrlAction = async (
 export const startQuestionGenerationAction = async (tournamentId: string) => {
   const supabase = await createClient();
 
-  const { data: material, error: matErr } = await supabase
-    .from('tournament_materials')
-    .select('storage_path')
-    .eq('tournament_id', tournamentId)
-    .single();
+  const { data: material, error: matErr } = await supabase.rpc(
+    'get_tournament_material_for_generation',
+    { p_tournament_id: tournamentId }
+  );
 
   if (matErr || !material) {
-    console.error('Material record not found for tournament:', matErr);
-    throw new Error('Tournament material not found.');
+    console.error('Failed to load registered tournament material:', matErr);
+    throw new Error(
+      matErr?.message || 'No PDF material is registered for this tournament. Upload the PDF again.'
+    );
   }
 
   const { data: fileBlob, error: dlErr } = await supabase.storage
