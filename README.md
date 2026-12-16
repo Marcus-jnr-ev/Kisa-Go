@@ -90,7 +90,7 @@ flowchart TD
    - `NEXT_PUBLIC_SUPABASE_URL`
    - `NEXT_PUBLIC_SUPABASE_ANON_KEY`
    - `GEMINI_API_KEY`
-   - `GEMINI_MODEL` (optional, defaults to `gemini-2.5-flash`)
+   - `GEMINI_MODEL` (optional, defaults to `gemini-3.5-flash-lite`)
    - `PAYSTACK_SECRET_KEY` (required for live coin-pack purchases; purchases are disabled if missing)
    - `SUPABASE_SERVICE_ROLE_KEY` (required for securely crediting verified purchases; keep server-only)
 
