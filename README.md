@@ -28,7 +28,7 @@ flowchart TD
     subgraph QuestionGen["AI Question Generation"]
         SignedUrlAPI["POST /api/get-signed-url"]
         StartGenAPI["POST /api/start-generation"]
-        GenQuestions["Gemini Generator (lib/gemini/generateQuestions.ts)"]
+        GenQuestions["AI Question Generator (Gemini, then Groq fallback)"]
     end
 
     Create -->|"createTournamentShellAction"| Actions["Tournament & PDF Actions (lib/game/actions.ts)"]
@@ -36,7 +36,8 @@ flowchart TD
     Create -->|"2. direct PUT PDF"| Storage[("Supabase Storage (study-materials)")]
     Create -->|"3. trigger generation"| StartGenAPI -->|"startQuestionGenerationAction"| Actions
     Actions -->|"download PDF"| Storage
-    Actions -->|"generate MCQs"| GenQuestions -->|"File API + generateContent"| GeminiAPI[["Google Gemini API"]]
+    Actions -->|"generate MCQs"| GenQuestions -->|"PDF File API"| GeminiAPI[["Google Gemini API"]]
+    GenQuestions -.->|"after Gemini failures"| GroqAPI[["Groq API"]]
 
     subgraph Gameplay["Tournament Gameplay"]
         Room["Room Dispatcher (app/room/[code]/page.tsx)"]
@@ -90,9 +91,14 @@ flowchart TD
    - `NEXT_PUBLIC_SUPABASE_URL`
    - `NEXT_PUBLIC_SUPABASE_ANON_KEY`
    - `GEMINI_API_KEY`
-   - `GEMINI_MODEL` (optional, defaults to `gemini-3.5-flash-lite`)
+   - `GEMINI_MODEL` (optional, defaults to `gemini-3.8-flash`)
+   - `GEMINI_FALLBACK_MODELS` (optional, comma-separated Gemini API model IDs used after a model-not-found, rate-limit, timeout, or server error)
+   - `GROQ_API_KEY` (required to enable the final fallback after all Gemini models fail)
+   - `GROQ_MODEL` (optional, defaults to `openai/gpt-oss-20b`)
    - `PAYSTACK_SECRET_KEY` (required for live coin-pack purchases; purchases are disabled if missing)
    - `SUPABASE_SERVICE_ROLE_KEY` (required for securely crediting verified purchases; keep server-only)
+
+   Groq receives extracted PDF text, so scanned or image-only PDFs cannot use this fallback. Groq API usage may incur separate charges according to your Groq plan. Gemma 4 31B and 26B A4B are downloadable open-weight models, not Gemini API model IDs, so they are not part of this API fallback chain. They require a separate inference host and integration.
 
 3. **Run Supabase migrations** in `supabase/migrations/` in chronological order, including the Paystack purchase, tournament-material storage policy, and generation lookup migrations.
 
