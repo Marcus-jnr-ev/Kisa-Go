@@ -227,16 +227,22 @@ export function useGameRoom(code: string) {
         const next = Math.max(0, prev - 1);
         if (next === 0 && currentPlayer?.is_host && tournament && !autoAdvanceFiredRef.current) {
           autoAdvanceFiredRef.current = true;
-          tournamentEngine.advanceQuestion(tournament.id).catch((err) => {
-            console.error('Auto-advance failed:', err);
-          });
+          tournamentEngine.advanceQuestion(tournament.id)
+            .then(async (result) => {
+              if (result.success) {
+                await fetchRoomData();
+              }
+            })
+            .catch((err: unknown) => {
+              console.error('Auto-advance failed:', err);
+            });
         }
         return next;
       });
     }, 1000);
 
     return () => clearInterval(revealInterval);
-  }, [gameState, currentPlayer?.is_host, tournament]);
+  }, [gameState, currentPlayer?.is_host, tournament, fetchRoomData]);
 
   // Actions
   const handleStartGame = async () => {
