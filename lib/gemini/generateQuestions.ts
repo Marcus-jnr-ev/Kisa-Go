@@ -10,15 +10,19 @@ export const QuestionItemSchema = z.object({
 });
 
 export const GeminiQuestionsSchema = z.object({
-  questions: z.array(QuestionItemSchema).length(10, 'Must contain exactly 10 questions'),
+  questions: z.array(QuestionItemSchema),
 });
 
 export type GeneratedQuestion = z.infer<typeof QuestionItemSchema>;
 
 export async function generateQuestionsFromPdfBuffer(
   pdfBuffer: Buffer,
-  fileName: string
+  fileName: string,
+  questionCount: number
 ): Promise<GeneratedQuestion[]> {
+  if (![5, 10, 15, 20].includes(questionCount)) {
+    throw new Error('Question count must be one of 5, 10, 15, or 20.');
+  }
   const ai = getGeminiClient();
   const modelNames = getGeminiModels();
 
@@ -42,17 +46,17 @@ export async function generateQuestionsFromPdfBuffer(
   try {
     const prompt = `
 You are an expert educational assessment developer creating a competitive timed quiz for students.
-Analyze the attached PDF study material thoroughly and generate EXACTLY 10 multiple-choice questions.
+Analyze the attached PDF study material thoroughly and generate EXACTLY ${questionCount} multiple-choice questions.
 
 STRICT QUESTION QUALITY RULES:
 1. Base questions strictly and exclusively on facts explicitly stated in the attached study material. Do not invent outside facts.
-2. Generate exactly 10 questions.
+2. Generate exactly ${questionCount} questions.
 3. Each question must have exactly 4 answer options.
 4. Each question must have exactly ONE correct answer index (0, 1, 2, or 3).
 5. Avoid "all of the above", "none of the above", or ambiguous options.
-6. Vary correct answer positions across the 10 questions.
+6. Vary correct answer positions across the questions.
 7. Ensure all options within a question are distinct, non-empty, and plausible.
-8. Ensure all 10 questions test distinct concepts (no duplicate or near-duplicate questions).
+8. Ensure all questions test distinct concepts (no duplicate or near-duplicate questions).
 
 Return structured JSON conforming to this schema:
 {
@@ -138,6 +142,9 @@ Return structured JSON conforming to this schema:
 
     // 4. Validate with Zod
     const parsedData = GeminiQuestionsSchema.parse(rawJson);
+    if (parsedData.questions.length !== questionCount) {
+      throw new Error(`AI provider must return exactly ${questionCount} questions.`);
+    }
 
     // 5. Application-Side Validation (Directive #6)
     const questionTexts = new Set<string>();

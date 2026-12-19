@@ -1,6 +1,7 @@
 'use client';
 
 import Link from 'next/link';
+import Image from 'next/image';
 import { useState, type FormEvent } from 'react';
 import { ArrowLeft, CheckCircle2, Loader2, Mail, ShieldCheck } from 'lucide-react';
 import { Button } from '@/components/ui/button';
@@ -39,35 +40,35 @@ export default function ForgotPasswordPage() {
   };
 
   return (
-    <main className="flex min-h-screen items-center justify-center bg-[radial-gradient(circle_at_top,_rgba(99,102,241,0.10),transparent_24%),radial-gradient(circle_at_bottom_right,_rgba(168,85,247,0.06),transparent_22%),linear-gradient(180deg,#FFFFFF_0%,#F3F7FB_100%)] p-4 text-[#212226]">
+    <main className="flex min-h-screen items-center justify-center bg-[radial-gradient(circle_at_top,_rgba(56,189,248,0.10),transparent_24%),radial-gradient(circle_at_bottom_right,_rgba(56,189,248,0.06),transparent_22%),linear-gradient(180deg,#FFFFFF_0%,#F3F7FB_100%)] p-4 text-[#212226]">
       <div className="w-full max-w-5xl">
         <Link href="/auth/signin" className="mb-6 inline-flex items-center gap-2 text-sm text-zinc-500 transition-colors hover:text-zinc-900">
           <ArrowLeft className="h-4 w-4" /> Back to sign in
         </Link>
 
         <div className="grid gap-6 lg:grid-cols-[1.05fr_0.95fr]">
-          <Card className="hidden min-h-[560px] border-violet-500/20 bg-white p-7 lg:flex lg:flex-col lg:justify-between">
+          <Card className="hidden min-h-[560px] border-[#E8EAED] bg-white p-7 lg:flex lg:flex-col lg:justify-between">
             <div>
-              <div className="mb-4 inline-flex items-center gap-2 rounded-full border border-violet-500/20 bg-violet-500/10 px-3 py-1.5 text-[10px] font-semibold uppercase tracking-[0.2em] text-violet-200">
+              <div className="mb-4 inline-flex items-center gap-2 rounded-full border border-sky-400/30 bg-sky-50 px-3 py-1.5 text-[10px] font-semibold uppercase tracking-[0.2em] text-sky-700">
                 <ShieldCheck className="h-3.5 w-3.5" /> Secure access
               </div>
 
-              <h1 className="max-w-sm text-4xl font-black leading-[1.08] tracking-tight text-white">
+              <h1 className="max-w-sm text-4xl font-black leading-[1.08] tracking-tight text-[#212226]">
                 Recover access
-                <span className="mt-2 block bg-gradient-to-r from-violet-300 via-indigo-300 to-blue-300 bg-clip-text text-transparent">
+                <span className="mt-2 block bg-gradient-to-r from-brand via-brand to-blue-300 bg-clip-text text-transparent">
                   without losing momentum.
                 </span>
               </h1>
 
-              <p className="mt-4 max-w-md text-sm leading-6 text-zinc-300">
+              <p className="mt-4 max-w-md text-sm leading-6 text-[#5F6368]">
                 We’ll send reset instructions to your email so you can get back into your live tournaments and study streaks quickly.
               </p>
             </div>
 
-            <div className="rounded-[26px] border border-violet-500/20 bg-[radial-gradient(circle_at_top,_rgba(99,102,241,0.18),transparent_30%),linear-gradient(180deg,#0d152e_0%,#101a34_100%)] p-5 shadow-[0_28px_60px_rgba(76,29,149,0.25)]">
+            <div className="rounded-[26px] border border-sky-400/20 bg-[radial-gradient(circle_at_top,_rgba(56,189,248,0.12),transparent_30%),linear-gradient(180deg,#0d152e_0%,#101a34_100%)] p-5 shadow-[0_28px_60px_rgba(56,189,248,0.16)]">
               <div className="mb-4 flex items-center justify-between">
                 <div className="flex items-center gap-3">
-                  <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-violet-500/15 text-violet-200">
+                  <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-sky-500/10 text-sky-300">
                     <Mail className="h-5 w-5" />
                   </div>
                   <div>
@@ -82,12 +83,16 @@ export default function ForgotPasswordPage() {
             </div>
           </Card>
 
-          <Card className="border-violet-500/20 bg-white p-6 shadow-[0_30px_80px_rgba(91,33,182,0.12)] sm:p-7">
+          <Card className="border-[#E8EAED] bg-white p-6 shadow-[0_30px_80px_rgba(56,189,248,0.12)] sm:p-7">
             <div className="mb-6 text-center">
-              <div className="mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-2xl bg-gradient-to-br from-violet-500 via-indigo-500 to-blue-500 shadow-lg shadow-violet-500/30">
-                <Mail className="h-6 w-6 text-white" />
-              </div>
-              <h1 className="text-3xl font-black tracking-tight text-white">Forgot password</h1>
+              <Image
+                src="/kisa-go-logo.png"
+                alt="Kisa Go"
+                width={200}
+                height={76}
+                className="mx-auto mb-4 h-11 w-auto"
+              />
+              <h1 className="text-3xl font-black tracking-tight text-[#212226]">Forgot password</h1>
               <p className="mt-2 text-sm text-zinc-400">We’ll send reset instructions to your email</p>
             </div>
 
@@ -112,7 +117,7 @@ export default function ForgotPasswordPage() {
 
             <p className="mt-6 text-center text-sm text-zinc-400">
               Remembered your password?{' '}
-              <Link href="/auth/signin" className="font-semibold text-violet-300 transition-colors hover:text-violet-200">
+              <Link href="/auth/signin" className="font-semibold text-brand-hover transition-colors hover:text-brand-hover">
                 Sign in
               </Link>
             </p>

@@ -1,5 +1,12 @@
-const CACHE_NAME = 'kisa-go-shell-v1';
-const SHELL_ASSETS = ['/', '/manifest.json', '/icon-192.png', '/icon-512.png'];
+const CACHE_NAME = 'kisa-go-shell-v3';
+const SHELL_ASSETS = [
+  '/',
+  '/manifest.json',
+  '/icon-192.png',
+  '/icon-512.png',
+  '/kisa-go-logo.png',
+  '/kisa-go-logo-dark.png',
+];
 
 self.addEventListener('install', (event) => {
   event.waitUntil(caches.open(CACHE_NAME).then((cache) => cache.addAll(SHELL_ASSETS)));

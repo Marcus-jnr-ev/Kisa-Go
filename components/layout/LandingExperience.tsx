@@ -37,9 +37,9 @@ const features = [
     eyebrow: '02 / CREATE',
     title: 'AI powered',
     description: 'Bring your notes. Kisa Go turns your course material into focused, ready-to-play questions.',
-    color: 'text-violet-300',
-    border: 'border-violet-300/25',
-    glow: 'from-violet-400/15',
+    color: 'text-brand-hover',
+    border: 'border-brand/25',
+    glow: 'from-brand/15',
   },
   {
     icon: ShieldCheck,
@@ -94,7 +94,7 @@ export function LandingExperience() {
               <a href="#site-footer" className="transition-colors hover:text-white">Footer</a>
             </nav>
 
-            <Link href="/auth/signin" className="inline-flex min-h-10 shrink-0 items-center rounded-lg border border-white/20 bg-[#0b1026]/70 px-4 text-sm font-semibold text-white transition hover:border-violet-300/70 hover:bg-white/10">
+            <Link href="/auth/signin" className="inline-flex min-h-10 shrink-0 items-center rounded-lg border border-white/20 bg-[#0b1026]/70 px-4 text-sm font-semibold text-white transition hover:border-brand/70 hover:bg-white/10">
               Log in
             </Link>
           </header>
@@ -137,7 +137,7 @@ export function LandingExperience() {
             </div>
 
             <div className="hidden justify-end lg:flex">
-              <div className="w-full max-w-[330px] border-l border-violet-300/40 py-2 pl-6">
+              <div className="w-full max-w-[330px] border-l border-brand/40 py-2 pl-6">
                 <div className="mb-5 flex items-center justify-between text-[10px] font-bold uppercase tracking-[0.2em] text-slate-400">
                   <span>Live leaderboard</span>
                   <span className="flex items-center gap-1.5 text-emerald-300"><span className="h-1.5 w-1.5 rounded-full bg-emerald-300" /> Live</span>
@@ -153,7 +153,7 @@ export function LandingExperience() {
                         <span className={`font-mono tabular-nums text-xs ${player.color}`}>{player.rank}</span>
                         <span className="text-sm font-semibold">{player.name}</span>
                       </div>
-                      <span className="font-mono tabular-nums text-xs text-violet-200">{player.score}</span>
+                      <span className="font-mono tabular-nums text-xs text-brand-hover">{player.score}</span>
                     </div>
                   ))}
                 </div>
@@ -164,7 +164,7 @@ export function LandingExperience() {
 
           <div className="flex items-center justify-between border-t border-white/10 py-4 text-[10px] uppercase tracking-[0.16em] text-slate-400">
             <span>Built for study groups that bring the energy</span>
-            <span className="hidden items-center gap-2 sm:flex"><span className="h-px w-8 bg-violet-400" /> Scroll to explore</span>
+            <span className="hidden items-center gap-2 sm:flex"><span className="h-px w-8 bg-brand" /> Scroll to explore</span>
           </div>
         </div>
       </section>
@@ -188,7 +188,7 @@ export function LandingExperience() {
           <div className="relative mx-auto w-full max-w-[760px] border border-[#34406d] bg-[#0b1128] p-4 shadow-[0_30px_100px_rgba(25,18,87,0.24)] sm:p-6">
             <div className="mb-5 flex items-center justify-between border-b border-white/10 pb-4">
               <div className="flex items-center gap-3">
-                <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-violet-500/15 text-violet-200"><Zap className="h-4 w-4" /></span>
+                <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-brand-soft text-brand-hover"><Zap className="h-4 w-4" /></span>
                 <div>
                   <p className="text-sm font-bold">JAMB Biology Tournament</p>
                   <p className="mt-0.5 text-[10px] text-slate-400">Room RUSH01 · 3 players</p>
@@ -227,15 +227,15 @@ export function LandingExperience() {
                       <Crown className={`h-3.5 w-3.5 ${player.medal}`} />
                       <div className="min-w-0 flex-1">
                         <p className="truncate text-xs font-semibold">{player.name}</p>
-                        <div className="mt-1 h-1 w-full bg-white/10"><div className="h-full bg-violet-400" style={{ width: `${95 - index * 12}%` }} /></div>
+                        <div className="mt-1 h-1 w-full bg-white/10"><div className="h-full bg-brand" style={{ width: `${95 - index * 12}%` }} /></div>
                       </div>
                       <span className="font-mono tabular-nums text-[10px] text-slate-300">{player.pts}</span>
                     </div>
                   ))}
                 </div>
-                <div className="mt-6 border border-violet-300/25 bg-violet-400/[0.06] p-3">
+                <div className="mt-6 border border-brand/25 bg-brand/[0.06] p-3">
                   <p className="text-[10px] text-slate-400">Your place</p>
-                  <p className="mt-1 text-sm font-bold text-violet-200">2nd place <span className="text-slate-400">· 840 pts</span></p>
+                  <p className="mt-1 text-sm font-bold text-brand-hover">2nd place <span className="text-slate-400">· 840 pts</span></p>
                 </div>
               </aside>
             </div>
@@ -288,7 +288,7 @@ export function LandingExperience() {
       <footer id="site-footer" className="bg-[#060815] px-5 py-8 sm:px-9 lg:px-14">
         <div className="mx-auto flex max-w-[1320px] flex-col items-start justify-between gap-6 sm:flex-row sm:items-center">
           <Link href="/" className="flex items-center gap-2.5 text-lg font-black">
-            <Zap className="h-5 w-5 fill-violet-400 text-violet-400" />
+            <Zap className="h-5 w-5 fill-brand text-brand-hover" />
             Kisa <span className="text-[#a88bff]">Go</span>
           </Link>
           <nav aria-label="Footer" className="flex flex-wrap gap-x-6 gap-y-3 text-xs text-slate-400">

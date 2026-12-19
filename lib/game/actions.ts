@@ -120,11 +120,20 @@ export const advanceQuestionAction: ITournamentEngine['advanceQuestion'] = async
 };
 
 /** Creates a tournament shell (without seeded questions) and returns its IDs. */
-export const createTournamentShellAction = async (name: string, hostNickname: string) => {
+export const createTournamentShellAction = async (
+  name: string,
+  hostNickname: string,
+  questionDurationSeconds: number,
+  maxPlayers: number,
+  questionCount: number
+) => {
   const supabase = await createClient();
   const { data, error } = await supabase.rpc('create_tournament_shell', {
     p_name: name,
     p_host_nickname: hostNickname,
+    p_question_duration_seconds: questionDurationSeconds,
+    p_max_players: maxPlayers,
+    p_question_count: questionCount,
   });
   if (error) {
     console.error('Failed to create tournament shell:', error);
@@ -188,6 +197,17 @@ export const startQuestionGenerationAction = async (tournamentId: string) => {
     );
   }
 
+  const { data: tournament, error: tournamentErr } = await supabase
+    .from('tournaments')
+    .select('question_count')
+    .eq('id', tournamentId)
+    .single();
+
+  if (tournamentErr || !tournament) {
+    console.error('Failed to load tournament generation settings:', tournamentErr);
+    throw new Error(tournamentErr?.message || 'Unable to load tournament question settings.');
+  }
+
   const { data: fileBlob, error: dlErr } = await supabase.storage
     .from('study-materials')
     .download(material.storage_path);
@@ -213,7 +233,11 @@ export const startQuestionGenerationAction = async (tournamentId: string) => {
 
   try {
     const { generateQuestionsFromPdfBuffer } = await import('@/lib/gemini/generateQuestions');
-    const questions = await generateQuestionsFromPdfBuffer(pdfBuffer, material.storage_path);
+    const questions = await generateQuestionsFromPdfBuffer(
+      pdfBuffer,
+      material.storage_path,
+      tournament.question_count
+    );
 
     const { data: insertedCount, error: replaceErr } = await supabase.rpc(
       'replace_generated_tournament_questions',

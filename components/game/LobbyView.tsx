@@ -11,6 +11,9 @@ interface LobbyViewProps {
   tournament: Tournament;
   players: Player[];
   currentPlayer: Player | null;
+  questionCount: number;
+  questionDurationSeconds: number;
+  maxPlayers: number;
   onStartGame: () => Promise<void>;
 }
 
@@ -18,6 +21,9 @@ export const LobbyView: React.FC<LobbyViewProps> = ({
   tournament,
   players,
   currentPlayer,
+  questionCount,
+  questionDurationSeconds,
+  maxPlayers,
   onStartGame,
 }) => {
   const [copied, setCopied] = useState(false);
@@ -43,8 +49,8 @@ export const LobbyView: React.FC<LobbyViewProps> = ({
   return (
     <div className="w-full max-w-md mx-auto space-y-6 animate-fade-in">
       {/* Tournament Info & Code Card */}
-      <Card className="text-center space-y-4 border-violet-500/30 glow-purple">
-        <Badge variant="purple" className="mx-auto">
+      <Card className="space-y-4 border border-white/10 bg-[#141B2D] text-center text-white">
+        <Badge variant="brand" className="mx-auto">
           <Sparkles className="w-3.5 h-3.5" /> Lobby — Waiting Room
         </Badge>
         
@@ -53,22 +59,27 @@ export const LobbyView: React.FC<LobbyViewProps> = ({
             {tournament.name}
           </h1>
           <p className="text-xs text-slate-400 mt-1">
-            Share room code with up to 10 friends
+            Share the room code with up to {maxPlayers - 1} other players
           </p>
+        </div>
+        <div className="flex flex-wrap justify-center gap-2 text-xs">
+          <Badge variant="blue">{questionCount} questions</Badge>
+          <Badge variant="amber">{questionDurationSeconds}s per question</Badge>
+          <Badge variant="blue">Up to {maxPlayers} players</Badge>
         </div>
 
         {/* Room Code Display */}
-        <div className="bg-slate-900/90 border border-violet-500/40 rounded-2xl p-4 flex flex-col items-center space-y-2">
+        <div className="flex flex-col items-center space-y-2 rounded-2xl border border-white/10 bg-[#0B1020] p-4">
           <span className="text-xs text-slate-400 uppercase tracking-widest font-semibold">
             Room Code
           </span>
           <div className="flex items-center gap-3">
-            <span className="font-mono tabular-nums text-3xl font-black tracking-widest text-violet-300">
+            <span className="font-mono tabular-nums text-3xl font-black tracking-widest text-brand-hover">
               {tournament.code}
             </span>
             <button
               onClick={handleCopyCode}
-              className="p-2.5 rounded-xl bg-violet-600/20 hover:bg-violet-600/30 text-violet-300 border border-violet-500/40 transition-colors"
+              className="p-2.5 rounded-xl bg-brand/20 hover:bg-brand/30 text-brand-hover border border-brand/40 transition-colors"
               title="Copy Room Code"
             >
               {copied ? <Check className="w-5 h-5 text-emerald-400" /> : <Copy className="w-5 h-5" />}
@@ -79,14 +90,14 @@ export const LobbyView: React.FC<LobbyViewProps> = ({
       </Card>
 
       {/* Players List Card */}
-      <Card className="space-y-4 border-slate-800">
+      <Card className="space-y-4 border border-white/10 bg-[#141B2D] text-white">
         <div className="flex items-center justify-between">
           <div className="flex items-center gap-2">
-            <Users className="w-4 h-4 text-indigo-400" />
+            <Users className="w-4 h-4 text-brand-hover" />
             <h2 className="text-base font-bold text-white">Players</h2>
           </div>
           <Badge variant="blue" className="font-mono tabular-nums">
-            {players.length} / 10 Joined
+            {players.length} / {maxPlayers} Joined
           </Badge>
         </div>
 
@@ -98,16 +109,16 @@ export const LobbyView: React.FC<LobbyViewProps> = ({
                 key={p.id}
                 className={`flex items-center justify-between p-3 rounded-xl border transition-all ${
                   isMe
-                    ? 'bg-violet-950/40 border-violet-500/50 text-white'
-                    : 'bg-slate-900/50 border-slate-800 text-slate-300'
+                    ? 'border-[#FF5A00] bg-[#FFF4ED] text-[#212226]'
+                    : 'border-white/10 bg-[#0B1020] text-slate-300'
                 }`}
               >
                 <div className="flex items-center gap-2.5">
-                  <div className="w-8 h-8 rounded-full bg-gradient-to-tr from-slate-700 to-slate-800 flex items-center justify-center font-bold text-xs text-slate-200">
+                  <div className="flex h-8 w-8 items-center justify-center rounded-full bg-white/10 text-xs font-bold text-slate-200">
                     {p.nickname.slice(0, 2).toUpperCase()}
                   </div>
                   <span className="font-semibold text-sm">
-                    {p.nickname} {isMe && <span className="text-xs text-violet-400 font-normal">(You)</span>}
+                    {p.nickname} {isMe && <span className="text-xs text-brand-hover font-normal">(You)</span>}
                   </span>
                 </div>
 
@@ -136,7 +147,7 @@ export const LobbyView: React.FC<LobbyViewProps> = ({
             {starting ? 'Starting Tournament...' : 'Start Tournament'}
           </Button>
         ) : (
-          <Card className="text-center py-4 border-slate-800/80 bg-slate-900/30">
+          <Card className="border border-white/10 bg-[#141B2D] py-4 text-center text-white">
             <div className="flex items-center justify-center gap-2 text-slate-400 text-sm">
               <ShieldAlert className="w-4 h-4 text-amber-400 animate-pulse" />
               Waiting for host to start the game...

@@ -2,6 +2,7 @@
 
 import React, { use, useEffect } from 'react';
 import Link from 'next/link';
+import Image from 'next/image';
 import { ArrowLeft, RefreshCw, AlertTriangle } from 'lucide-react';
 import { persistRoomSession } from '@/lib/game/session';
 import { Card } from '@/components/ui/card';
@@ -28,11 +29,11 @@ export default function RoomPage({ params }: RoomPageProps) {
 
   if (room.loading) {
     return (
-      <main className="min-h-screen bg-[#F3F7FB] text-[#212226] flex flex-col items-center justify-center p-4">
+      <main className="flex min-h-screen flex-col items-center justify-center bg-[#0B1020] p-4 text-white">
         <div className="flex flex-col items-center space-y-4">
-          <RefreshCw className="w-8 h-8 text-violet-400 animate-spin" />
+          <RefreshCw className="w-8 h-8 text-brand-hover animate-spin" />
           <p className="text-sm font-semibold text-slate-300">
-            Connecting to Kisa Go Room <span className="font-mono text-violet-300">{code.toUpperCase()}</span>...
+            Connecting to Kisa Go Room <span className="font-mono text-brand-hover">{code.toUpperCase()}</span>...
           </p>
         </div>
       </main>
@@ -41,16 +42,16 @@ export default function RoomPage({ params }: RoomPageProps) {
 
   if (room.error || !room.tournament) {
     return (
-      <main className="min-h-screen bg-[#F3F7FB] text-[#212226] flex flex-col items-center justify-center p-4">
+      <main className="flex min-h-screen flex-col items-center justify-center bg-[#0B1020] p-4 text-white">
         <div className="w-full max-w-md space-y-6">
           <Link
             href="/"
-            className="inline-flex items-center gap-2 text-sm text-slate-400 hover:text-white transition-colors"
+            className="inline-flex items-center gap-2 text-sm text-slate-400 transition-colors hover:text-white"
           >
             <ArrowLeft className="w-4 h-4" /> Back to Home
           </Link>
 
-          <Card className="text-center space-y-4 border-rose-500/40 bg-rose-950/10">
+          <Card className="space-y-4 border border-rose-500/40 bg-[#141B2D] text-center text-white">
             <AlertTriangle className="w-10 h-10 text-rose-400 mx-auto" />
             <h1 className="text-xl font-bold text-white">Room Access Error</h1>
             <p className="text-xs text-slate-400">
@@ -68,20 +69,25 @@ export default function RoomPage({ params }: RoomPageProps) {
   }
 
   return (
-    <main className="min-h-screen bg-[#F3F7FB] text-[#212226] flex flex-col justify-between p-4 sm:p-6">
+    <main className="flex min-h-screen flex-col justify-between bg-[#0B1020] p-4 text-white sm:p-6">
       {/* Background ambient gradient glow */}
-      <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[600px] h-[350px] bg-gradient-to-tr from-violet-600/15 via-indigo-600/10 to-blue-500/10 blur-[120px] pointer-events-none -z-10" />
+      <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[600px] h-[350px] bg-gradient-to-tr from-brand/15 via-brand/10 to-blue-500/10 blur-[120px] pointer-events-none -z-10" />
 
       {/* Header Bar */}
-      <header className="w-full max-w-md mx-auto flex items-center justify-between py-2 border-b border-slate-800/60 pb-3 mb-4">
-        <Link href="/" className="text-base font-black tracking-tight text-white flex items-center gap-1.5">
-          <span className="w-2 h-2 rounded-full bg-violet-400 animate-pulse" />
-          Kisa Go
+      <header className="mx-auto mb-4 flex w-full max-w-md items-center justify-between border-b border-white/10 py-2 pb-3">
+        <Link href="/" className="flex items-center" aria-label="Kisa Go home">
+          <Image
+            src="/kisa-go-logo-dark.png"
+            alt="Kisa Go"
+            width={200}
+            height={76}
+            className="h-9 w-auto"
+          />
         </Link>
 
         <div className="flex items-center gap-2 text-xs text-slate-400 font-mono">
           <span>Room:</span>
-          <span className="font-mono tabular-nums font-bold text-violet-300 tracking-wider">{room.tournament.code}</span>
+          <span className="font-mono tabular-nums font-bold text-brand-hover tracking-wider">{room.tournament.code}</span>
         </div>
       </header>
 
@@ -92,6 +98,9 @@ export default function RoomPage({ params }: RoomPageProps) {
             tournament={room.tournament}
             players={room.players}
             currentPlayer={room.currentPlayer}
+            questionCount={room.tournament.question_count}
+            questionDurationSeconds={room.tournament.question_duration_seconds}
+            maxPlayers={room.tournament.max_players}
             onStartGame={room.handleStartGame}
           />
         )}
@@ -99,6 +108,8 @@ export default function RoomPage({ params }: RoomPageProps) {
         {room.gameState === 'active_question' && room.currentQuestion && (
           <QuestionView
             question={room.currentQuestion}
+            questionCount={room.tournament.question_count}
+            questionDurationSeconds={room.tournament.question_duration_seconds}
             endsAt={room.tournament.current_question_ends_at}
             secondsLeft={room.secondsLeft}
             myAnswer={room.myAnswer}
@@ -110,6 +121,7 @@ export default function RoomPage({ params }: RoomPageProps) {
         {room.gameState === 'question_reveal' && room.currentQuestion && (
           <RevealView
             question={room.currentQuestion}
+            questionCount={room.tournament.question_count}
             myAnswer={room.myAnswer}
             leaderboard={room.leaderboard}
             revealSecondsLeft={room.revealSecondsLeft}
@@ -125,7 +137,7 @@ export default function RoomPage({ params }: RoomPageProps) {
       </div>
 
       {/* Footer */}
-      <footer className="w-full max-w-md mx-auto text-center py-3 text-[11px] text-slate-500 border-t border-slate-800/40 mt-4">
+      <footer className="mx-auto mt-4 w-full max-w-md border-t border-white/10 py-3 text-center text-[11px] text-slate-400">
         {room.currentPlayer ? (
           <span>Playing as <strong className="text-slate-300">{room.currentPlayer.nickname}</strong></span>
         ) : (

@@ -11,6 +11,9 @@ export interface Tournament {
   current_question_position: number;
   current_question_starts_at: string | null;
   current_question_ends_at: string | null;
+  question_duration_seconds: number;
+  max_players: number;
+  question_count: number;
   created_at: string;
 }
 

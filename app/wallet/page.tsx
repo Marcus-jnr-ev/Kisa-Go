@@ -3,10 +3,11 @@
 import { useCallback, useEffect, useState } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
-import { ArrowLeft, Coins, CheckCircle2, Loader2, Sparkles } from 'lucide-react';
+import { ArrowLeft, CheckCircle2, Loader2, Sparkles } from 'lucide-react';
 import { Card } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
+import { CoinIcon } from '@/components/coins/CoinIcon';
 import { COIN_PACKAGES } from '@/lib/coins/config';
 
 export default function WalletPage() {
@@ -103,28 +104,28 @@ export default function WalletPage() {
     <main className="min-h-screen bg-[#F3F7FB] text-[#212226] p-4 sm:p-6">
       <div className="mx-auto max-w-5xl space-y-6">
         <div className="flex items-center justify-between">
-          <Link href="/" className="inline-flex items-center gap-2 text-sm text-slate-400 hover:text-white transition-colors">
-            <ArrowLeft className="h-4 w-4" /> Back to home
+          <Link href="/dashboard" className="inline-flex items-center gap-2 text-sm text-[#5F6368] hover:text-[#212226] transition-colors">
+            <ArrowLeft className="h-4 w-4" /> Back to Dashboard
           </Link>
-          <Badge variant="purple" className="shadow-lg shadow-violet-500/10">
+          <Badge variant="brand" className="shadow-lg shadow-brand/10">
             <Sparkles className="h-3.5 w-3.5" /> Kisa Go Credits
           </Badge>
         </div>
 
-        <Card hoverable className="border-violet-500/30 bg-gradient-to-br from-slate-900/90 via-slate-900/80 to-violet-950/60 p-5 shadow-2xl shadow-violet-900/10">
+        <Card className="p-5">
           <div className="flex items-center justify-between gap-4">
             <div className="flex items-center gap-3">
-              <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-gradient-to-br from-violet-500 to-blue-500 text-white shadow-lg shadow-violet-600/30">
-                <Coins className="h-6 w-6" />
+              <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-brand text-white shadow-lg shadow-brand/20">
+                <CoinIcon className="h-6 w-6" />
               </div>
               <div>
-                <p className="text-[11px] uppercase tracking-[0.2em] text-slate-400">Wallet</p>
-                <p className="font-mono tabular-nums text-3xl font-black text-white">{balance} coins</p>
+                <p className="text-[11px] uppercase tracking-[0.2em] text-[#5F6368]">Wallet</p>
+                <p className="font-mono tabular-nums text-3xl font-black text-[#212226]">{balance} coins</p>
               </div>
             </div>
-            <div className="text-right text-sm text-slate-400">
+            <div className="text-right text-sm text-[#5F6368]">
               <p>Free starter bonus</p>
-              <p className="font-semibold text-violet-300">5 coins</p>
+              <p className="font-semibold text-brand-hover">5 coins</p>
             </div>
           </div>
         </Card>
@@ -134,29 +135,29 @@ export default function WalletPage() {
             <Card
               key={pack.key}
               hoverable
-              className="border-slate-800 bg-slate-900/70 p-4 transition-all duration-200 hover:border-violet-500/30"
+              className="p-4"
             >
               <div className="flex items-center justify-between">
-                <p className="text-sm font-semibold text-slate-200">{pack.label}</p>
-                <Badge variant="blue" className="font-mono tabular-nums">{pack.coins} coins</Badge>
+                <p className="text-sm font-semibold text-[#212226]">{pack.label}</p>
+                <Badge variant="amber" className="font-mono tabular-nums">{pack.coins} coins</Badge>
               </div>
 
               <div className="mt-4 space-y-2">
-                <p className="font-mono tabular-nums text-2xl font-black text-white">₦{pack.priceNaira.toLocaleString()}</p>
-                <p className="text-xs text-slate-400">Effective rate: ₦{pack.effectiveRate}/coin</p>
+                <p className="font-mono tabular-nums text-2xl font-black text-[#212226]">₦{pack.priceNaira.toLocaleString()}</p>
+                <p className="text-xs text-[#5F6368]">Effective rate: ₦{pack.effectiveRate}/coin</p>
               </div>
 
               <Button
                 variant="primary"
                 size="md"
-                className="mt-5 w-full shadow-violet-600/25"
+                className="mt-5 w-full shadow-brand/25"
                 onClick={() => handlePurchase(pack.key)}
                 disabled={processing === pack.key}
               >
                 {processing === pack.key ? (
                   <><Loader2 className="h-4 w-4 animate-spin" /> Processing…</>
                 ) : (
-                  <><Coins className="h-4 w-4" /> <span className="font-mono tabular-nums">Buy {pack.coins} Coins</span></>
+                  <><CoinIcon className="h-4 w-4" /> <span className="font-mono tabular-nums">Buy {pack.coins} Coins</span></>
                 )}
               </Button>
             </Card>
@@ -164,7 +165,7 @@ export default function WalletPage() {
         </div>
 
         {status && (
-          <div className="flex items-center gap-2 rounded-xl border border-emerald-500/30 bg-emerald-500/10 p-3 text-sm text-emerald-300">
+          <div className="flex items-center gap-2 rounded-xl border border-emerald-500/30 bg-emerald-500/10 p-3 text-sm text-emerald-700">
             <CheckCircle2 className="h-4 w-4" />
             {status}
           </div>

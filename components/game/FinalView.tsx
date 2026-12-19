@@ -22,7 +22,7 @@ export const FinalView: React.FC<FinalViewProps> = ({
   return (
     <div className="w-full max-w-md mx-auto space-y-6 animate-fade-in">
       {/* Winner Podium Banner */}
-      <Card className="text-center space-y-4 border-amber-500/50 bg-gradient-to-b from-amber-950/30 via-slate-900/90 to-slate-950 glow-purple">
+      <Card className="space-y-4 border border-amber-500/50 bg-gradient-to-b from-amber-950/30 via-[#141B2D] to-[#0B1020] text-center text-white">
         <Badge variant="amber" className="mx-auto gap-1">
           <Crown className="w-4 h-4 text-amber-400" /> Winner Announced!
         </Badge>
@@ -46,9 +46,9 @@ export const FinalView: React.FC<FinalViewProps> = ({
       </Card>
 
       {/* Final Leaderboard List */}
-      <Card className="space-y-4 border-slate-800">
+      <Card className="space-y-4 border border-white/10 bg-[#141B2D] text-white">
         <h2 className="text-base font-bold text-white flex items-center gap-2">
-          <Trophy className="w-4 h-4 text-indigo-400" /> Final Standings
+          <Trophy className="w-4 h-4 text-brand-hover" /> Final Standings
         </h2>
 
         <div className="space-y-2 max-h-72 overflow-y-auto pr-1">
@@ -60,8 +60,8 @@ export const FinalView: React.FC<FinalViewProps> = ({
                 key={entry.playerId}
                 className={`flex items-center justify-between p-3.5 rounded-xl border ${
                   isWinner
-                    ? 'bg-amber-950/30 border-amber-500/50 text-white'
-                    : 'bg-slate-900/60 border-slate-800 text-slate-300'
+                    ? 'border-amber-500/50 bg-amber-950/30 text-white'
+                    : 'border-white/10 bg-[#0B1020] text-slate-300'
                 }`}
               >
                 <div className="flex items-center gap-3">
@@ -81,7 +81,7 @@ export const FinalView: React.FC<FinalViewProps> = ({
                   </span>
                 </div>
 
-                <span className="font-mono tabular-nums font-bold text-sm text-violet-300">
+                <span className="font-mono tabular-nums font-bold text-sm text-brand-hover">
                   {entry.score} pts
                 </span>
               </div>

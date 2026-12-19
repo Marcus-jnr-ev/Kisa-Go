@@ -4,12 +4,12 @@ import { twMerge } from 'tailwind-merge';
 
 interface BadgeProps extends React.HTMLAttributes<HTMLSpanElement> {
   children: React.ReactNode;
-  variant?: 'purple' | 'blue' | 'emerald' | 'amber';
+  variant?: 'brand' | 'blue' | 'emerald' | 'amber';
 }
 
-export const Badge = ({ children, variant = 'purple', className, ...props }: BadgeProps) => {
+export const Badge = ({ children, variant = 'brand', className, ...props }: BadgeProps) => {
   const variants = {
-    purple: 'bg-violet-500/10 text-violet-300 border-violet-500/30',
+    brand: 'bg-brand-soft text-brand-hover border-brand/30',
     blue: 'bg-blue-500/10 text-blue-300 border-blue-500/30',
     emerald: 'bg-emerald-500/10 text-emerald-300 border-emerald-500/30',
     amber: 'bg-amber-500/10 text-amber-300 border-amber-500/30',

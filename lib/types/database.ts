@@ -21,6 +21,9 @@ export interface Database {
           current_question_position: number;
           current_question_starts_at: string | null;
           current_question_ends_at: string | null;
+          question_duration_seconds: number;
+          max_players: number;
+          question_count: number;
           created_at: string;
           updated_at: string;
         };
@@ -33,6 +36,9 @@ export interface Database {
           current_question_position?: number;
           current_question_starts_at?: string | null;
           current_question_ends_at?: string | null;
+          question_duration_seconds?: number;
+          max_players?: number;
+          question_count?: number;
           created_at?: string;
           updated_at?: string;
         };
@@ -45,6 +51,9 @@ export interface Database {
           current_question_position?: number;
           current_question_starts_at?: string | null;
           current_question_ends_at?: string | null;
+          question_duration_seconds?: number;
+          max_players?: number;
+          question_count?: number;
           updated_at?: string;
         };
       };
@@ -187,6 +196,16 @@ export interface Database {
         Args: { p_name: string; p_host_nickname: string };
         Returns: { tournament_id: string; code: string; player_id: string };
       };
+      create_tournament_shell: {
+        Args: {
+          p_name: string;
+          p_host_nickname: string;
+          p_question_duration_seconds: number;
+          p_max_players: number;
+          p_question_count: number;
+        };
+        Returns: Json;
+      };
       join_tournament: {
         Args: { p_code: string; p_nickname: string };
         Returns: { tournament_id: string; code: string; player_id: string; reconnected: boolean };
@@ -214,6 +233,10 @@ export interface Database {
       get_tournament_material_for_generation: {
         Args: { p_tournament_id: string };
         Returns: { storage_path: string; generation_status: string };
+      };
+      get_tournament_join_preview: {
+        Args: { p_code: string };
+        Returns: Json;
       };
       coin_purchase_credit_ready: {
         Args: Record<PropertyKey, never>;

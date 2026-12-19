@@ -2,6 +2,7 @@
 
 import React, { useState, ChangeEvent } from 'react';
 import Link from 'next/link';
+import Image from 'next/image';
 import { useRouter } from 'next/navigation';
 import {
   ArrowLeft, Sparkles, Trophy, Upload, RefreshCw,
@@ -22,6 +23,9 @@ export default function CreateTournamentPage() {
   // Form fields
   const [hostNickname, setHostNickname] = useState('');
   const [tournamentName, setTournamentName] = useState('');
+  const [questionDurationSeconds, setQuestionDurationSeconds] = useState(15);
+  const [maxPlayers, setMaxPlayers] = useState(10);
+  const [questionCount, setQuestionCount] = useState(10);
   const [submitting, setSubmitting] = useState(false);
 
   // Stage flow state
@@ -50,7 +54,13 @@ export default function CreateTournamentPage() {
     }
     try {
       setSubmitting(true);
-      const shell = await createTournamentShellAction(name, nickname);
+      const shell = await createTournamentShellAction(
+        name,
+        nickname,
+        questionDurationSeconds,
+        maxPlayers,
+        questionCount
+      );
       setTournamentId(shell.tournamentId);
       setRoomCode(shell.code);
       persistRoomSession(shell.tournamentId, shell.playerId);
@@ -167,6 +177,50 @@ export default function CreateTournamentPage() {
         maxLength={100}
         required
       />
+      <div className="grid gap-4 sm:grid-cols-3">
+        <label className="space-y-1.5">
+          <span className="block text-[11px] font-semibold uppercase tracking-[0.18em] text-[#5F6368]">
+            Time per question
+          </span>
+          <select
+            value={questionDurationSeconds}
+            onChange={(event) => setQuestionDurationSeconds(Number(event.target.value))}
+            className="w-full rounded-xl border border-[#DADCE0] bg-white px-3 py-3 text-sm text-[#212226] focus:border-brand focus:outline-none focus:ring-2 focus:ring-brand/30"
+          >
+            {[10, 15, 20, 30].map((seconds) => (
+              <option key={seconds} value={seconds}>{seconds} seconds</option>
+            ))}
+          </select>
+        </label>
+        <label className="space-y-1.5">
+          <span className="block text-[11px] font-semibold uppercase tracking-[0.18em] text-[#5F6368]">
+            Total participants
+          </span>
+          <select
+            value={maxPlayers}
+            onChange={(event) => setMaxPlayers(Number(event.target.value))}
+            className="w-full rounded-xl border border-[#DADCE0] bg-white px-3 py-3 text-sm text-[#212226] focus:border-brand focus:outline-none focus:ring-2 focus:ring-brand/30"
+          >
+            {[2, 5, 10].map((count) => (
+              <option key={count} value={count}>{count} players (including you)</option>
+            ))}
+          </select>
+        </label>
+        <label className="space-y-1.5">
+          <span className="block text-[11px] font-semibold uppercase tracking-[0.18em] text-[#5F6368]">
+            Questions
+          </span>
+          <select
+            value={questionCount}
+            onChange={(event) => setQuestionCount(Number(event.target.value))}
+            className="w-full rounded-xl border border-[#DADCE0] bg-white px-3 py-3 text-sm text-[#212226] focus:border-brand focus:outline-none focus:ring-2 focus:ring-brand/30"
+          >
+            {[5, 10, 15, 20].map((count) => (
+              <option key={count} value={count}>{count} questions</option>
+            ))}
+          </select>
+        </label>
+      </div>
       {error && (
         <div className="flex items-center gap-2 p-3 rounded-lg bg-rose-500/10 border border-rose-500/30">
           <AlertTriangle className="w-4 h-4 text-rose-400 shrink-0" />
@@ -191,12 +245,12 @@ export default function CreateTournamentPage() {
 
   const renderUpload = () => (
     <div className="space-y-5 text-center">
-      <div className="p-6 rounded-2xl border-2 border-dashed border-violet-500/30 hover:border-violet-500/60 transition-colors bg-violet-500/5">
-        <Upload className="w-8 h-8 text-violet-400 mx-auto mb-3" />
-        <p className="text-sm text-slate-300 mb-1">Upload your study material PDF</p>
-        <p className="text-xs text-slate-500 mb-4">Max 15 MB · PDF only</p>
+      <div className="p-6 rounded-2xl border-2 border-dashed border-sky-400/40 hover:border-sky-400/70 transition-colors bg-sky-50">
+        <Upload className="w-8 h-8 text-sky-600 mx-auto mb-3" />
+        <p className="mb-1 text-sm text-[#212226]">Upload your study material PDF</p>
+        <p className="mb-4 text-xs text-[#5F6368]">Max 15 MB · PDF only</p>
         <label className="cursor-pointer">
-          <span className="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-violet-600/20 hover:bg-violet-600/30 text-violet-300 text-sm font-medium transition-colors border border-violet-500/30">
+          <span className="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-sky-100 hover:bg-sky-200 text-sky-700 text-sm font-medium transition-colors border border-sky-300">
             <Upload className="w-4 h-4" /> Choose PDF
           </span>
           <input
@@ -219,26 +273,26 @@ export default function CreateTournamentPage() {
   const renderGeneration = () => (
     <div className="space-y-6 text-center py-4">
       <div className="relative mx-auto w-16 h-16">
-        <div className="absolute inset-0 rounded-full bg-violet-600/20 animate-ping" />
-        <div className="relative flex items-center justify-center w-16 h-16 rounded-full bg-violet-600/30 border border-violet-500/40">
-          <Sparkles className="w-7 h-7 text-violet-300 animate-spin-slow" />
+        <div className="absolute inset-0 rounded-full bg-brand/20 animate-ping" />
+        <div className="relative flex items-center justify-center w-16 h-16 rounded-full bg-brand/30 border border-brand/40">
+          <Sparkles className="w-7 h-7 text-brand-hover animate-spin-slow" />
         </div>
       </div>
       {uploadedFileName && (
-        <div className="flex items-center justify-center gap-2 text-xs text-slate-400">
+        <div className="flex items-center justify-center gap-2 text-xs text-[#5F6368]">
           <FileText className="w-3.5 h-3.5" />
           <span className="truncate max-w-[200px]">{uploadedFileName}</span>
         </div>
       )}
       <div>
-        <p className="text-sm font-medium text-slate-200">{generationStatus}</p>
-        <p className="text-xs text-slate-500 mt-1">This may take 15–30 seconds</p>
+        <p className="text-sm font-medium text-[#212226]">{generationStatus}</p>
+        <p className="mt-1 text-xs text-[#5F6368]">This may take 15–30 seconds</p>
       </div>
       <div className="flex gap-1.5 justify-center">
         {[0, 1, 2].map((i) => (
           <div
             key={i}
-            className="w-2 h-2 rounded-full bg-violet-500"
+            className="w-2 h-2 rounded-full bg-brand"
             style={{ animation: `bounce-subtle 1.2s ease-in-out ${i * 0.2}s infinite` }}
           />
         ))}
@@ -252,10 +306,10 @@ export default function CreateTournamentPage() {
         <AlertTriangle className="w-6 h-6 text-rose-400" />
       </div>
       <div>
-        <p className="text-sm font-semibold text-rose-300 mb-1">
+        <p className="mb-1 text-sm font-semibold text-rose-700">
           {failureStage === 'upload' ? 'Upload Failed' : 'Generation Failed'}
         </p>
-        <p className="text-xs text-slate-400">{error}</p>
+        <p className="text-xs text-[#5F6368]">{error}</p>
       </div>
       <div className="flex flex-col gap-2">
         <Button
@@ -275,7 +329,7 @@ export default function CreateTournamentPage() {
           variant="ghost"
           size="sm"
           onClick={() => { setStep('upload'); setError(null); }}
-          className="w-full text-slate-400"
+          className="w-full text-[#5F6368]"
         >
           Upload a different PDF
         </Button>
@@ -285,22 +339,22 @@ export default function CreateTournamentPage() {
 
   const renderReady = () => (
     <div className="space-y-5 text-center py-2">
-      <div className="flex items-center justify-center w-16 h-16 rounded-full bg-emerald-500/15 border border-emerald-500/30 mx-auto glow-emerald">
-        <CheckCircle2 className="w-8 h-8 text-emerald-400" />
+      <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-full border border-emerald-500/30 bg-emerald-500/10">
+        <CheckCircle2 className="h-8 w-8 text-emerald-700" />
       </div>
       <div>
-        <p className="text-lg font-bold text-emerald-300">
+        <p className="text-lg font-bold text-emerald-700">
           Questions Ready!
-          <Sparkles className="ml-1 inline h-4 w-4 align-[-0.125em] text-emerald-300" aria-hidden="true" />
+          <Sparkles className="ml-1 inline h-4 w-4 align-[-0.125em] text-emerald-700" aria-hidden="true" />
         </p>
-        <p className="text-xs text-slate-400 mt-1">
+        <p className="mt-1 text-xs text-[#5F6368]">
           Your tournament is set up and waiting for players
         </p>
       </div>
       {roomCode && (
-        <div className="p-3 rounded-xl bg-slate-800/60 border border-slate-700/60">
-          <p className="text-xs text-slate-500 mb-1">Room Code</p>
-          <p className="font-mono tabular-nums text-2xl font-bold tracking-[0.15em] text-white">{roomCode}</p>
+        <div className="rounded-xl border border-[#E8EAED] bg-[#F3F7FB] p-3">
+          <p className="mb-1 text-xs text-[#5F6368]">Room Code</p>
+          <p className="font-mono tabular-nums text-2xl font-bold tracking-[0.15em] text-[#212226]">{roomCode}</p>
         </div>
       )}
       <Button
@@ -323,7 +377,7 @@ export default function CreateTournamentPage() {
   };
 
   const stepDescriptions: Record<Step, string> = {
-    form: 'Host a live multiplayer quiz — upload your study material PDF',
+    form: 'Set the game rules, then upload a study material PDF to generate your quiz',
     upload: 'We\'ll use AI to generate quiz questions from your PDF',
     generate: 'Our AI is reading your study material…',
     ready: 'Share the room code with your friends!',
@@ -333,7 +387,7 @@ export default function CreateTournamentPage() {
   return (
     <main className="min-h-screen bg-[#F3F7FB] text-[#212226] flex flex-col items-center justify-center p-4">
       {/* Background glow */}
-      <div className="fixed top-0 left-1/2 -translate-x-1/2 w-[600px] h-[400px] bg-gradient-to-br from-violet-600/15 via-indigo-600/10 to-purple-500/8 blur-[140px] pointer-events-none -z-10" />
+      <div className="fixed top-0 left-1/2 -translate-x-1/2 w-[600px] h-[400px] bg-gradient-to-br from-sky-400/15 via-sky-400/10 to-sky-400/8 blur-[140px] pointer-events-none -z-10" />
 
       <div className="w-full max-w-md space-y-6 animate-fade-in">
         <Link
@@ -344,16 +398,23 @@ export default function CreateTournamentPage() {
           Back to Dashboard
         </Link>
 
-        <Card className="space-y-6 border-violet-500/20 glow-purple">
+        <Card className="space-y-6 border-[#E8EAED] glow-primary">
           {/* Header */}
           <div className="text-center space-y-2">
-            <Badge variant="purple" className="mx-auto">
+            <Image
+              src="/kisa-go-logo.png"
+              alt="Kisa Go"
+              width={200}
+              height={76}
+              className="mx-auto mb-4 h-11 w-auto"
+            />
+            <Badge variant="blue" className="mx-auto border-sky-400/30 bg-sky-50 text-sky-700">
               <Sparkles className="w-3.5 h-3.5" /> AI-Powered Quiz
             </Badge>
             <h1 className="text-2xl font-bold tracking-tight text-zinc-900">
               {stepTitles[step]}
             </h1>
-            <p className="text-xs text-slate-400">{stepDescriptions[step]}</p>
+            <p className="text-xs text-[#5F6368]">{stepDescriptions[step]}</p>
           </div>
 
           {/* Step indicator */}
@@ -370,14 +431,14 @@ export default function CreateTournamentPage() {
                       isDone
                         ? 'bg-emerald-400'
                         : isActive
-                        ? 'bg-violet-400 scale-125'
-                        : 'bg-slate-700'
+                        ? 'bg-brand scale-125'
+                        : 'bg-[#E8EAED]'
                     }`}
                   />
                   {i < 3 && (
                     <div
                       className={`flex-1 h-px transition-all duration-300 ${
-                        isDone ? 'bg-emerald-400/50' : 'bg-slate-700'
+                        isDone ? 'bg-emerald-400/50' : 'bg-[#E8EAED]'
                       }`}
                     />
                   )}

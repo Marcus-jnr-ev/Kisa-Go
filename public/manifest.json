@@ -4,7 +4,7 @@
   "description": "Mobile‑first PWA where students create quiz tournaments from PDFs.",
   "start_url": ".",
   "display": "standalone",
-  "theme_color": "#7c3aed",
+  "theme_color": "#FF5A00",
   "background_color": "#F3F7FB",
   "icons": [
     {

@@ -36,7 +36,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: '#F3F7FB',
+  themeColor: '#FF5A00',
   width: 'device-width',
   initialScale: 1,
   maximumScale: 5,
@@ -54,8 +54,8 @@ export default function RootLayout({
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
       </head>
-      <body className="relative min-h-screen overflow-x-hidden bg-[#F3F7FB] font-sans text-[#212226] antialiased selection:bg-[#7C5CFC] selection:text-white">
-        <div className="pointer-events-none absolute inset-x-0 top-0 z-0 h-[36rem] bg-[radial-gradient(ellipse_at_top,_rgba(124,92,252,0.12),transparent_50%),radial-gradient(circle_at_80%_20%,_rgba(167,139,250,0.08),transparent_30%)]" />
+      <body className="relative min-h-screen overflow-x-hidden bg-[#F3F7FB] font-sans text-[#212226] antialiased selection:bg-[#FF5A00] selection:text-white">
+        <div className="pointer-events-none absolute inset-x-0 top-0 z-0 h-[36rem] bg-[radial-gradient(ellipse_at_top,_rgba(255,90,0,0.12),transparent_50%),radial-gradient(circle_at_80%_20%,_rgba(255,90,0,0.08),transparent_30%)]" />
 
         <div className="relative z-10 flex min-h-screen flex-col">
           <Navbar />

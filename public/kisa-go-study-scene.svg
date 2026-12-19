@@ -4,13 +4,13 @@
     <linearGradient id="screen" x1="960" y1="180" x2="1450" y2="710" gradientUnits="userSpaceOnUse"><stop stop-color="#1B2864"/><stop offset="1" stop-color="#080B1C"/></linearGradient>
     <linearGradient id="hoodie" x1="470" y1="610" x2="900" y2="980" gradientUnits="userSpaceOnUse"><stop stop-color="#552888"/><stop offset=".55" stop-color="#191A43"/><stop offset="1" stop-color="#080C20"/></linearGradient>
     <linearGradient id="skin" x1="680" y1="330" x2="800" y2="520" gradientUnits="userSpaceOnUse"><stop stop-color="#BA7198"/><stop offset="1" stop-color="#603365"/></linearGradient>
-    <radialGradient id="purpleLight" cx="0" cy="0" r="1" gradientTransform="matrix(500 0 0 360 820 590)" gradientUnits="userSpaceOnUse"><stop stop-color="#702CFF" stop-opacity=".4"/><stop offset="1" stop-color="#702CFF" stop-opacity="0"/></radialGradient>
+    <radialGradient id="brandLight" cx="0" cy="0" r="1" gradientTransform="matrix(500 0 0 360 820 590)" gradientUnits="userSpaceOnUse"><stop stop-color="#FF5A00" stop-opacity=".25"/><stop offset="1" stop-color="#FF5A00" stop-opacity="0"/></radialGradient>
     <radialGradient id="screenLight" cx="0" cy="0" r="1" gradientTransform="matrix(410 0 0 280 1200 420)" gradientUnits="userSpaceOnUse"><stop stop-color="#416CFF" stop-opacity=".24"/><stop offset="1" stop-color="#416CFF" stop-opacity="0"/></radialGradient>
     <filter id="glow" x="-100%" y="-100%" width="300%" height="300%" color-interpolation-filters="sRGB"><feGaussianBlur stdDeviation="10" result="blur"/><feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
     <pattern id="grid" width="36" height="36" patternUnits="userSpaceOnUse"><path d="M36 0H0V36" stroke="#8490FF" stroke-opacity=".25"/></pattern>
   </defs>
   <path fill="url(#room)" d="M0 0h1600v1000H0z"/>
-  <path fill="url(#purpleLight)" d="M0 0h1600v1000H0z"/>
+  <path fill="url(#brandLight)" d="M0 0h1600v1000H0z"/>
   <path d="M0 0h1600v170L0 342V0Z" fill="#151846" fill-opacity=".65"/>
   <path d="M0 322 1600 115v38L0 370v-48Z" fill="#6939FF" fill-opacity=".22"/>
   <path d="M0 1000V760l705-132 895 98v274H0Z" fill="#080B1B"/>

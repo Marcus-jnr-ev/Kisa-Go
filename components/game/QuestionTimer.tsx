@@ -57,7 +57,7 @@ export const QuestionTimer: React.FC<QuestionTimerProps> = ({
   const progress = Math.max(0, Math.min(1, displaySeconds / totalSeconds));
   const dashOffset = circumference * (1 - progress);
 
-  // Color transitions from violet to yellow to red.
+  // Color transitions from brand orange to warning yellow to urgent red.
   const isUrgent = displaySeconds <= 5;
   const isWarning = displaySeconds <= 10 && displaySeconds > 5;
 
@@ -65,21 +65,21 @@ export const QuestionTimer: React.FC<QuestionTimerProps> = ({
     ? '#f87171' // red-400
     : isWarning
     ? '#facc15' // yellow-400
-    : '#8b5cf6'; // violet-500
+    : '#FF5A00';
 
   const textColor = isUrgent
     ? 'text-red-400'
     : isWarning
     ? 'text-yellow-400'
-    : 'text-violet-300';
+    : 'text-brand-hover';
 
   return (
     <div className={`relative inline-flex items-center justify-center ${isUrgent ? 'animate-pulse' : ''}`}>
       <svg width="112" height="112" viewBox="0 0 112 112" className="rotate-[-90deg]">
         <defs>
           <linearGradient id="timerGradient" x1="0%" y1="0%" x2="100%" y2="100%">
-            <stop offset="0%" stopColor="#6d28d9" />
-            <stop offset="100%" stopColor="#4f46e5" />
+            <stop offset="0%" stopColor="#E04F00" />
+            <stop offset="100%" stopColor="#E04F00" />
           </linearGradient>
         </defs>
         {/* Track */}

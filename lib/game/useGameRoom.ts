@@ -193,7 +193,7 @@ export function useGameRoom(code: string) {
 
     const endsAtMs = new Date(tournament.current_question_ends_at).getTime();
 
-    const interval = setInterval(() => {
+    const updateCountdown = () => {
       const nowMs = Date.now();
       const diffSec = Math.max(0, Math.ceil((endsAtMs - nowMs) / 1000));
       setSecondsLeft(diffSec);
@@ -205,9 +205,15 @@ export function useGameRoom(code: string) {
       } else {
         setIsRevealPhase(true);
       }
-    }, 250);
+    };
 
-    return () => clearInterval(interval);
+    const initialTimeout = setTimeout(updateCountdown, 0);
+    const interval = setInterval(updateCountdown, 250);
+
+    return () => {
+      clearTimeout(initialTimeout);
+      clearInterval(interval);
+    };
   }, [tournament]);
 
   const gameState: GameState = !tournament || tournament.status === 'lobby'

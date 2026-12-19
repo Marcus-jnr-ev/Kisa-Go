@@ -8,6 +8,7 @@ import { PublicQuestion, PlayerAnswerRecord, LeaderboardEntry } from '@/lib/game
 
 interface RevealViewProps {
   question: PublicQuestion;
+  questionCount: number;
   myAnswer: PlayerAnswerRecord | null;
   leaderboard: LeaderboardEntry[];
   revealSecondsLeft: number;
@@ -15,6 +16,7 @@ interface RevealViewProps {
 
 export const RevealView: React.FC<RevealViewProps> = ({
   question,
+  questionCount,
   myAnswer,
   leaderboard,
   revealSecondsLeft,
@@ -28,8 +30,8 @@ export const RevealView: React.FC<RevealViewProps> = ({
       <Card
         className={`text-center space-y-3 ${
           isCorrect
-            ? 'border-emerald-500/50 bg-emerald-950/20 glow-purple'
-            : 'border-rose-500/50 bg-rose-950/20'
+            ? 'border border-emerald-500/50 bg-[#141B2D]'
+            : 'border border-rose-500/50 bg-[#141B2D]'
         }`}
       >
         <div className="flex justify-center">
@@ -58,19 +60,19 @@ export const RevealView: React.FC<RevealViewProps> = ({
         </div>
 
         <div className="pt-2 text-xs text-slate-400">
-          Next question starting in <span className="font-mono tabular-nums font-bold text-violet-300">{revealSecondsLeft}s</span>...
+          Next question starting in <span className="font-mono tabular-nums font-bold text-brand-hover">{revealSecondsLeft}s</span>...
         </div>
       </Card>
 
       {/* Round Leaderboard */}
-      <Card className="space-y-4 border-slate-800">
+      <Card className="space-y-4 border border-white/10 bg-[#141B2D] text-white">
         <div className="flex items-center justify-between">
           <div className="flex items-center gap-2">
             <Trophy className="w-4 h-4 text-amber-400" />
             <h3 className="text-base font-bold text-white">Round Leaderboard</h3>
           </div>
-          <Badge variant="purple">
-            <Sparkles className="w-3 h-3" /> Question {question.position}
+          <Badge variant="brand">
+            <Sparkles className="w-3 h-3" /> Question {question.position} of {questionCount}
           </Badge>
         </div>
 
@@ -79,7 +81,7 @@ export const RevealView: React.FC<RevealViewProps> = ({
             return (
               <div
                 key={entry.playerId}
-                className="flex items-center justify-between p-3 rounded-xl bg-slate-900/60 border border-slate-800"
+                className="flex items-center justify-between rounded-xl border border-white/10 bg-[#0B1020] p-3"
               >
                 <div className="flex items-center gap-3">
                   <span className={`font-mono tabular-nums font-bold text-xs w-5 text-center ${
@@ -87,7 +89,7 @@ export const RevealView: React.FC<RevealViewProps> = ({
                   }`}>
                     #{rank + 1}
                   </span>
-                  <span className="font-semibold text-sm text-slate-200">
+                  <span className="text-sm font-semibold text-slate-200">
                     {entry.nickname}
                   </span>
                 </div>
@@ -98,7 +100,7 @@ export const RevealView: React.FC<RevealViewProps> = ({
                       {entry.isCorrect ? '+100' : '+0'}
                     </span>
                   )}
-                  <span className="font-mono tabular-nums font-bold text-sm text-violet-300">
+                  <span className="font-mono tabular-nums font-bold text-sm text-brand-hover">
                     {entry.score} pts
                   </span>
                 </div>
