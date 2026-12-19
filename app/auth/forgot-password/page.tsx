@@ -39,14 +39,14 @@ export default function ForgotPasswordPage() {
   };
 
   return (
-    <main className="flex min-h-screen items-center justify-center bg-[radial-gradient(circle_at_top,_rgba(99,102,241,0.22),transparent_24%),radial-gradient(circle_at_bottom_right,_rgba(168,85,247,0.14),transparent_22%),linear-gradient(180deg,#090d1a_0%,#0b1125_100%)] p-4 text-zinc-100">
+    <main className="flex min-h-screen items-center justify-center bg-[radial-gradient(circle_at_top,_rgba(99,102,241,0.10),transparent_24%),radial-gradient(circle_at_bottom_right,_rgba(168,85,247,0.06),transparent_22%),linear-gradient(180deg,#FFFFFF_0%,#F3F7FB_100%)] p-4 text-[#212226]">
       <div className="w-full max-w-5xl">
-        <Link href="/auth/signin" className="mb-6 inline-flex items-center gap-2 text-sm text-zinc-400 transition-colors hover:text-white">
+        <Link href="/auth/signin" className="mb-6 inline-flex items-center gap-2 text-sm text-zinc-500 transition-colors hover:text-zinc-900">
           <ArrowLeft className="h-4 w-4" /> Back to sign in
         </Link>
 
         <div className="grid gap-6 lg:grid-cols-[1.05fr_0.95fr]">
-          <Card className="hidden min-h-[560px] border-violet-500/20 bg-[linear-gradient(180deg,rgba(11,16,32,0.94),rgba(12,19,35,0.9))] p-7 lg:flex lg:flex-col lg:justify-between">
+          <Card className="hidden min-h-[560px] border-violet-500/20 bg-white p-7 lg:flex lg:flex-col lg:justify-between">
             <div>
               <div className="mb-4 inline-flex items-center gap-2 rounded-full border border-violet-500/20 bg-violet-500/10 px-3 py-1.5 text-[10px] font-semibold uppercase tracking-[0.2em] text-violet-200">
                 <ShieldCheck className="h-3.5 w-3.5" /> Secure access
@@ -82,7 +82,7 @@ export default function ForgotPasswordPage() {
             </div>
           </Card>
 
-          <Card className="border-violet-500/20 bg-[linear-gradient(180deg,rgba(9,15,29,0.96),rgba(12,18,31,0.94))] p-6 shadow-[0_30px_80px_rgba(91,33,182,0.25)] sm:p-7">
+          <Card className="border-violet-500/20 bg-white p-6 shadow-[0_30px_80px_rgba(91,33,182,0.12)] sm:p-7">
             <div className="mb-6 text-center">
               <div className="mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-2xl bg-gradient-to-br from-violet-500 via-indigo-500 to-blue-500 shadow-lg shadow-violet-500/30">
                 <Mail className="h-6 w-6 text-white" />

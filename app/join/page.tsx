@@ -49,14 +49,14 @@ export default function JoinTournamentPage() {
   };
 
   return (
-    <main className="min-h-screen bg-[#0a0b1a] text-slate-100 flex flex-col items-center justify-center p-4">
+    <main className="min-h-screen bg-[#F3F7FB] text-[#212226] flex flex-col items-center justify-center p-4">
       {/* Background ambient gradient glow */}
       <div className="absolute top-10 left-1/2 -translate-x-1/2 w-[500px] h-[300px] bg-gradient-to-tr from-blue-600/20 via-indigo-600/15 to-violet-500/10 blur-[120px] pointer-events-none -z-10" />
 
       <div className="w-full max-w-md space-y-6">
         <Link
           href="/dashboard"
-          className="inline-flex items-center gap-2 text-sm text-slate-400 hover:text-white transition-colors group"
+          className="inline-flex items-center gap-2 text-sm text-zinc-500 hover:text-zinc-900 transition-colors group"
         >
           <ArrowLeft className="w-4 h-4 group-hover:-translate-x-0.5 transition-transform" /> Back to Dashboard
         </Link>
@@ -66,7 +66,7 @@ export default function JoinTournamentPage() {
               <Badge variant="blue" className="mx-auto">
               <Users className="w-3.5 h-3.5" /> Join a Game
             </Badge>
-            <h1 className="text-2xl font-bold tracking-tight text-white">
+            <h1 className="text-2xl font-bold tracking-tight text-zinc-900">
               Join Tournament
             </h1>
             <p className="text-xs text-slate-400">

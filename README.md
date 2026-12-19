@@ -1,6 +1,6 @@
-# StudyRush
+# Kisa Go
 
-Mobile-first Next.js 16 + Tailwind CSS v4 PWA where students upload PDF study materials, generate AI quiz tournaments with Gemini, and compete in real-time multiplayer rooms powered by Supabase.
+Kisa Go is a mobile-first Next.js 16 + Tailwind CSS v4 PWA where students upload PDF study materials, generate AI quiz tournaments with Gemini, and compete in real-time multiplayer rooms powered by Supabase.
 
 ## Architecture
 

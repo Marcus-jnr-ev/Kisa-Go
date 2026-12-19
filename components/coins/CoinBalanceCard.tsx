@@ -15,7 +15,7 @@ export function CoinBalanceCard({ balance = 5 }: { balance?: number }) {
           </div>
           <div>
             <p className="text-[11px] uppercase tracking-[0.18em] text-slate-400">Wallet</p>
-            <p className="text-lg font-black text-white">{balance} coins</p>
+            <p className="font-mono tabular-nums text-lg font-black text-white">{balance} coins</p>
           </div>
         </div>
         <Badge variant="purple" className="hidden sm:inline-flex">
@@ -30,8 +30,8 @@ export function CoinBalanceCard({ balance = 5 }: { balance?: number }) {
             className="rounded-xl border border-slate-700/80 bg-gradient-to-b from-slate-950/70 to-slate-900/80 p-2.5 transition-all duration-200 hover:border-violet-500/40 hover:bg-slate-900"
           >
             <p className="text-[11px] text-slate-400">{pack.label}</p>
-            <p className="mt-1 text-base font-bold text-white">{pack.coins} coins</p>
-            <p className="text-[11px] text-violet-300">₦{pack.priceNaira.toLocaleString()}</p>
+            <p className="mt-1 font-mono tabular-nums text-base font-bold text-white">{pack.coins} coins</p>
+            <p className="font-mono tabular-nums text-[11px] text-violet-300">₦{pack.priceNaira.toLocaleString()}</p>
           </div>
         ))}
       </div>

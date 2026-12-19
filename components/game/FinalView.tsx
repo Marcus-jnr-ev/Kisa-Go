@@ -35,7 +35,7 @@ export const FinalView: React.FC<FinalViewProps> = ({
           <h1 className="text-3xl font-black text-white tracking-tight">
             {winner?.nickname || 'Game Over!'}
           </h1>
-          <p className="text-sm font-bold text-amber-400 font-mono mt-1">
+          <p className="font-mono tabular-nums text-sm font-bold text-amber-400 mt-1">
             {winner?.score || 0} Total Points
           </p>
         </div>
@@ -81,7 +81,7 @@ export const FinalView: React.FC<FinalViewProps> = ({
                   </span>
                 </div>
 
-                <span className="font-bold text-sm font-mono text-violet-300">
+                <span className="font-mono tabular-nums font-bold text-sm text-violet-300">
                   {entry.score} pts
                 </span>
               </div>

@@ -3,7 +3,7 @@
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { useState, useSyncExternalStore, type FormEvent } from 'react';
-import { AlertTriangle, ArrowLeft, CheckCircle2, Chrome, Loader2, Lock, Mail, ShieldCheck } from 'lucide-react';
+import { Icon } from '@iconify/react';
 import { Button } from '@/components/ui/button';
 import { Card } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
@@ -53,7 +53,7 @@ export default function SignInPage() {
     }
   };
 
-  const handleOAuthSignIn = async (provider: 'google' | 'apple') => {
+  const handleOAuthSignIn = async (provider: 'google' | 'azure' | 'facebook') => {
     setError('');
     setMessage('');
     try {
@@ -62,6 +62,7 @@ export default function SignInPage() {
         provider,
         options: {
           redirectTo: `${window.location.origin}/auth/callback`,
+          ...(provider === 'azure' ? { scopes: 'email' } : {}),
         },
       });
       if (oauthError) throw oauthError;
@@ -71,20 +72,20 @@ export default function SignInPage() {
   };
 
   return (
-    <main className="flex min-h-screen items-center justify-center bg-[radial-gradient(circle_at_top,_rgba(99,102,241,0.22),transparent_24%),radial-gradient(circle_at_bottom_right,_rgba(168,85,247,0.14),transparent_22%),linear-gradient(180deg,#090d1a_0%,#0b1125_100%)] p-4 text-zinc-100">
+    <main className="flex min-h-screen items-center justify-center bg-[radial-gradient(circle_at_top,_rgba(99,102,241,0.10),transparent_24%),radial-gradient(circle_at_bottom_right,_rgba(168,85,247,0.06),transparent_22%),linear-gradient(180deg,#FFFFFF_0%,#F3F7FB_100%)] p-4 text-[#212226]">
       <div className="w-full max-w-5xl">
-        <Link href="/" className="mb-6 inline-flex items-center gap-2 text-sm text-zinc-400 transition-colors hover:text-white">
-          <ArrowLeft className="h-4 w-4" /> Back to home
+        <Link href="/" className="mb-6 inline-flex items-center gap-2 text-sm text-zinc-500 transition-colors hover:text-zinc-900">
+          <Icon icon="fluent-emoji-flat:left-arrow" className="h-4 w-4" aria-hidden="true" /> Back to home
         </Link>
 
         <div className="grid gap-6 lg:grid-cols-[1.05fr_0.95fr]">
-          <Card className="hidden min-h-[640px] border-violet-500/20 bg-[linear-gradient(180deg,rgba(11,16,32,0.94),rgba(12,19,35,0.9))] p-7 lg:flex lg:flex-col lg:justify-between">
+          <Card className="hidden min-h-[640px] border-violet-500/20 bg-[linear-gradient(180deg,rgba(255,255,255,0.96),rgba(248,248,244,0.94))] p-7 lg:flex lg:flex-col lg:justify-between">
             <div>
               <div className="mb-4 inline-flex items-center gap-2 rounded-full border border-violet-500/20 bg-violet-500/10 px-3 py-1.5 text-[10px] font-semibold uppercase tracking-[0.2em] text-violet-200">
-                <ShieldCheck className="h-3.5 w-3.5" /> StudyRush
+                <Icon icon="fluent-color:shield-checkmark-16" className="h-3.5 w-3.5" aria-hidden="true" /> Kisa Go
               </div>
 
-              <h1 className="max-w-sm text-4xl font-black leading-[1.08] tracking-tight text-white">
+              <h1 className="max-w-sm text-4xl font-black leading-[1.08] tracking-tight text-zinc-900">
                 Study together.<br />
                 <span className="bg-gradient-to-r from-violet-300 via-indigo-300 to-blue-300 bg-clip-text text-transparent">
                   Think fast. Win.
@@ -100,10 +101,10 @@ export default function SignInPage() {
               <div className="mb-4 flex items-center justify-between">
                 <div className="flex items-center gap-3">
                   <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-violet-500/15 text-violet-200">
-                    <ShieldCheck className="h-5 w-5" />
+                    <Icon icon="fluent-color:shield-checkmark-24" className="h-5 w-5" aria-hidden="true" />
                   </div>
                   <div>
-                    <div className="text-sm font-semibold text-white">Leaderboard</div>
+                    <div className="text-sm font-semibold text-zinc-900">Leaderboard</div>
                     <div className="text-[10px] text-zinc-400">Top learner this week</div>
                   </div>
                 </div>
@@ -120,7 +121,7 @@ export default function SignInPage() {
                         {name[0]}
                       </div>
                       <div>
-                        <div className="text-sm font-semibold text-white">{name}</div>
+                        <div className="text-sm font-semibold text-zinc-900">{name}</div>
                         <div className="text-[10px] text-zinc-400">Level {index + 2}</div>
                       </div>
                     </div>
@@ -131,12 +132,12 @@ export default function SignInPage() {
             </div>
           </Card>
 
-          <Card className="border-violet-500/20 bg-[linear-gradient(180deg,rgba(9,15,29,0.96),rgba(12,18,31,0.94))] p-6 shadow-[0_30px_80px_rgba(91,33,182,0.25)] sm:p-7">
+          <Card className="border-violet-500/20 bg-white p-6 shadow-[0_30px_80px_rgba(91,33,182,0.12)] sm:p-7">
             <div className="mb-6 text-center">
               <div className="mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-2xl bg-gradient-to-br from-violet-500 via-indigo-500 to-blue-500 shadow-lg shadow-violet-500/30">
-                <ShieldCheck className="h-6 w-6 text-white" />
+                <Icon icon="fluent-color:shield-checkmark-24" className="h-6 w-6" aria-hidden="true" />
               </div>
-              <h1 className="text-3xl font-black tracking-tight text-white">Welcome back</h1>
+              <h1 className="text-3xl font-black tracking-tight text-zinc-900">Welcome back</h1>
               <p className="mt-2 text-sm text-zinc-400">Sign in to continue your study journey</p>
             </div>
 
@@ -168,9 +169,9 @@ export default function SignInPage() {
 
               <Button type="submit" variant="primary" size="lg" className="w-full" disabled={loading}>
                 {loading ? (
-                  <><Loader2 className="h-4 w-4 animate-spin" /> Signing in…</>
+                  <><Icon icon="fluent-color:arrow-sync-16" className="h-4 w-4 animate-spin" aria-hidden="true" /> Signing in…</>
                 ) : (
-                  <><Mail className="h-4 w-4" /> Sign in</>
+                  <><Icon icon="logos:google-gmail" className="h-4 w-5" aria-hidden="true" /> Sign in</>
                 )}
               </Button>
             </form>
@@ -181,12 +182,15 @@ export default function SignInPage() {
               <div className="h-px flex-1 bg-zinc-800" />
             </div>
 
-            <div className="grid gap-2 sm:grid-cols-2">
+            <div className="grid gap-2 sm:grid-cols-3">
               <Button type="button" variant="secondary" size="md" className="w-full gap-2" onClick={() => handleOAuthSignIn('google')}>
-                <Chrome className="h-4 w-4" /> Google
+                <Icon icon="flat-color-icons:google" className="h-4 w-4" aria-hidden="true" /> Google
               </Button>
-              <Button type="button" variant="secondary" size="md" className="w-full gap-2" onClick={() => handleOAuthSignIn('apple')}>
-                <Lock className="h-4 w-4" /> Apple
+              <Button type="button" variant="secondary" size="md" className="w-full gap-2" onClick={() => handleOAuthSignIn('azure')}>
+                <Icon icon="selfhst:microsoft" className="h-4 w-4" aria-hidden="true" /> Azure
+              </Button>
+              <Button type="button" variant="secondary" size="md" className="w-full gap-2" onClick={() => handleOAuthSignIn('facebook')}>
+                <Icon icon="logos:facebook" className="h-4 w-4" aria-hidden="true" /> Facebook
               </Button>
             </div>
 
@@ -199,14 +203,14 @@ export default function SignInPage() {
 
             {(error || callbackError) && (
               <div className="mt-4 flex items-start gap-2 rounded-xl border border-rose-500/30 bg-rose-500/10 p-3 text-xs text-rose-300">
-                <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0" />
+                <Icon icon="fluent-color:warning-16" className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />
                 <span>{error || 'We could not complete sign-in. Please try again.'}</span>
               </div>
             )}
 
             {message && (
               <div className="mt-4 flex items-start gap-2 rounded-xl border border-emerald-500/30 bg-emerald-500/10 p-3 text-xs text-emerald-300">
-                <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0" />
+                <Icon icon="fluent-color:checkmark-circle-16" className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />
                 <span>{message}</span>
               </div>
             )}

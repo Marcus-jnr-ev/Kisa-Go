@@ -100,14 +100,14 @@ export default function WalletPage() {
   };
 
   return (
-    <main className="min-h-screen bg-[#0B0F19] text-slate-100 p-4 sm:p-6">
+    <main className="min-h-screen bg-[#F3F7FB] text-[#212226] p-4 sm:p-6">
       <div className="mx-auto max-w-5xl space-y-6">
         <div className="flex items-center justify-between">
           <Link href="/" className="inline-flex items-center gap-2 text-sm text-slate-400 hover:text-white transition-colors">
             <ArrowLeft className="h-4 w-4" /> Back to home
           </Link>
           <Badge variant="purple" className="shadow-lg shadow-violet-500/10">
-            <Sparkles className="h-3.5 w-3.5" /> StudyRush Credits
+            <Sparkles className="h-3.5 w-3.5" /> Kisa Go Credits
           </Badge>
         </div>
 
@@ -119,7 +119,7 @@ export default function WalletPage() {
               </div>
               <div>
                 <p className="text-[11px] uppercase tracking-[0.2em] text-slate-400">Wallet</p>
-                <p className="text-3xl font-black text-white">{balance} coins</p>
+                <p className="font-mono tabular-nums text-3xl font-black text-white">{balance} coins</p>
               </div>
             </div>
             <div className="text-right text-sm text-slate-400">
@@ -138,11 +138,11 @@ export default function WalletPage() {
             >
               <div className="flex items-center justify-between">
                 <p className="text-sm font-semibold text-slate-200">{pack.label}</p>
-                <Badge variant="blue">{pack.coins} coins</Badge>
+                <Badge variant="blue" className="font-mono tabular-nums">{pack.coins} coins</Badge>
               </div>
 
               <div className="mt-4 space-y-2">
-                <p className="text-2xl font-black text-white">₦{pack.priceNaira.toLocaleString()}</p>
+                <p className="font-mono tabular-nums text-2xl font-black text-white">₦{pack.priceNaira.toLocaleString()}</p>
                 <p className="text-xs text-slate-400">Effective rate: ₦{pack.effectiveRate}/coin</p>
               </div>
 
@@ -156,7 +156,7 @@ export default function WalletPage() {
                 {processing === pack.key ? (
                   <><Loader2 className="h-4 w-4 animate-spin" /> Processing…</>
                 ) : (
-                  <><Coins className="h-4 w-4" /> Buy {pack.coins} Coins</>
+                  <><Coins className="h-4 w-4" /> <span className="font-mono tabular-nums">Buy {pack.coins} Coins</span></>
                 )}
               </Button>
             </Card>

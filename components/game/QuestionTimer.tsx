@@ -57,7 +57,7 @@ export const QuestionTimer: React.FC<QuestionTimerProps> = ({
   const progress = Math.max(0, Math.min(1, displaySeconds / totalSeconds));
   const dashOffset = circumference * (1 - progress);
 
-  // Color transitions: violet → yellow → red
+  // Color transitions from violet to yellow to red.
   const isUrgent = displaySeconds <= 5;
   const isWarning = displaySeconds <= 10 && displaySeconds > 5;
 
@@ -107,7 +107,7 @@ export const QuestionTimer: React.FC<QuestionTimerProps> = ({
       </svg>
       {/* Centered number */}
       <div className="absolute inset-0 flex items-center justify-center rotate-0">
-        <span className={`text-3xl font-black tabular-nums ${textColor}`}>
+        <span className={`font-mono tabular-nums text-3xl font-black ${textColor}`}>
           {displaySeconds}
         </span>
       </div>

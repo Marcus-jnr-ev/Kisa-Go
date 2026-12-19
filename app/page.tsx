@@ -31,7 +31,7 @@ export default function LandingPage() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
   return (
-    <div className="mx-auto max-w-7xl px-4 py-4 sm:px-6 sm:py-6 lg:px-8 space-y-16 pb-12">
+    <div className="mx-auto max-w-7xl px-4 py-4 text-zinc-800 sm:px-6 sm:py-6 lg:px-8 space-y-16 pb-12">
       {/* ─────────────────────────────────────────────────────────────
           SECTION 1: HERO SECTION
           - Transports the Navbar from section 2 into the top of Hero
@@ -40,7 +40,7 @@ export default function LandingPage() {
           - Background details: gamer/student with headphones, glowing monitor & neon code,
             tagline, "Turn your knowledge into victories", buttons & metrics
          ───────────────────────────────────────────────────────────── */}
-      <section className="relative overflow-hidden rounded-[32px] border border-[#7C5CFC]/20 bg-[#0B1020] shadow-[0_25px_80px_rgba(124,92,252,0.18)]">
+      <section className="relative overflow-hidden rounded-[32px] border border-[#E8EAED] bg-white shadow-[0_25px_80px_rgba(124,92,252,0.10)]">
         {/* Ambient background glows & abstract energy ribbons */}
         <div className="pointer-events-none absolute -left-32 -top-32 h-96 w-96 rounded-full bg-[#7C5CFC]/20 blur-[120px]" />
         <div className="pointer-events-none absolute right-0 top-1/4 h-[500px] w-[500px] rounded-full bg-[#3b82f6]/15 blur-[140px]" />
@@ -77,18 +77,18 @@ export default function LandingPage() {
         </div>
 
         {/* ─── Hero Section Navbar (Transported from Section 2) ─── */}
-        <div className="relative z-20 border-b border-[#7C5CFC]/15 bg-[#141B2D]/60 px-5 py-4 backdrop-blur-md sm:px-8">
+        <div className="relative z-20 border-b border-[#E8EAED] bg-white/90 px-5 py-4 backdrop-blur-md sm:px-8">
           <div className="mx-auto flex items-center justify-between gap-4">
             {/* Logo */}
             <Link href="/" className="flex items-center gap-3 transition-opacity hover:opacity-90">
               <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-to-br from-[#7C5CFC] to-[#4F46E5] shadow-lg shadow-[#7C5CFC]/35">
                 <Zap className="h-5 w-5 text-white fill-white" />
               </div>
-              <span className="text-2xl font-black tracking-tight text-[#F8FAFC]">StudyRush</span>
+              <span className="text-2xl font-black tracking-tight text-[#212226]">Kisa Go</span>
             </Link>
 
             {/* Desktop Navigation Links: Home, Features, Testimonials */}
-            <nav className="hidden md:flex items-center gap-6 text-sm font-medium text-zinc-300">
+            <nav className="hidden md:flex items-center gap-6 text-sm font-medium text-[#5F6368]">
               <Link
                 href="#"
                 className="rounded-lg px-3 py-1.5 transition-colors hover:bg-[#7C5CFC]/10 hover:text-white"
@@ -201,7 +201,7 @@ export default function LandingPage() {
                   <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-[#7C5CFC] shadow-lg shadow-[#7C5CFC]/40">
                     <Zap className="h-6 w-6 text-white" fill="white" />
                   </div>
-                  <h2 className="text-3xl font-black tracking-tight text-white sm:text-4xl">StudyRush</h2>
+                  <h2 className="text-3xl font-black tracking-tight text-white sm:text-4xl">Kisa Go</h2>
                 </div>
                 <p className="text-xl font-bold tracking-tight text-[#A78BFA] sm:text-2xl">
                   Study together. Think fast. Win.
@@ -430,7 +430,7 @@ export default function LandingPage() {
               <div className="rounded-2xl border border-[#7C5CFC]/20 bg-[#0B1020]/90 p-4">
                 <div className="mb-3 flex items-center justify-between text-xs">
                   <span className="font-bold text-white">JAMB Biology Speed Run</span>
-                  <span className="flex items-center gap-1 font-mono text-[#A78BFA]">
+                  <span className="flex items-center gap-1 font-mono tabular-nums text-[#A78BFA]">
                     <Timer className="h-3.5 w-3.5" /> 00:02:14
                   </span>
                 </div>
@@ -446,7 +446,7 @@ export default function LandingPage() {
                       className="flex items-center justify-between rounded-xl border border-zinc-800/80 bg-[#141B2D]/80 px-3 py-2 text-xs"
                     >
                       <div className="flex items-center gap-2.5">
-                        <span className="font-mono font-bold text-zinc-400">{player.rank}</span>
+                        <span className="font-mono tabular-nums font-bold text-zinc-400">{player.rank}</span>
                         <div
                           className={`flex h-6 w-6 items-center justify-center rounded-full bg-gradient-to-br ${player.color} text-[10px] font-bold text-white`}
                         >
@@ -454,7 +454,7 @@ export default function LandingPage() {
                         </div>
                         <span className="font-medium text-white">{player.name}</span>
                       </div>
-                      <span className="font-bold text-[#A78BFA]">{player.score}</span>
+                      <span className="font-mono tabular-nums font-bold text-[#A78BFA]">{player.score}</span>
                     </div>
                   ))}
                 </div>
@@ -645,7 +645,7 @@ export default function LandingPage() {
                   ))}
                 </div>
                 <p className="mt-3 text-xs leading-relaxed text-zinc-300">
-                  &ldquo;StudyRush turned cramming for biology finals from stressful all-nighters into a multiplayer contest. My quiz scores jumped 35% in two weeks!&rdquo;
+                  &ldquo;Kisa Go turned cramming for biology finals from stressful all-nighters into a multiplayer contest. My quiz scores jumped 35% in two weeks!&rdquo;
                 </p>
                 <div className="mt-4 flex items-center gap-3">
                   <div className="flex h-9 w-9 items-center justify-center rounded-full bg-gradient-to-br from-amber-400 to-orange-500 font-bold text-white text-xs">
@@ -810,7 +810,7 @@ export default function LandingPage() {
               <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-white/10 backdrop-blur-md">
                 <Zap className="h-5 w-5 text-white" fill="white" />
               </div>
-              <span className="text-xl font-black tracking-tight text-white">StudyRush</span>
+              <span className="text-xl font-black tracking-tight text-white">Kisa Go</span>
             </div>
           </div>
         </div>
@@ -826,7 +826,7 @@ export default function LandingPage() {
               <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#7C5CFC] shadow-md shadow-[#7C5CFC]/30">
                 <Zap className="h-4 w-4 text-white" fill="white" />
               </div>
-              <span className="text-lg font-black tracking-tight text-white">StudyRush</span>
+              <span className="text-lg font-black tracking-tight text-white">Kisa Go</span>
             </Link>
             <p className="text-xs leading-relaxed text-zinc-400">
               Turn your study materials into competitive live tournaments. Study together, think fast, and win.
@@ -861,7 +861,7 @@ export default function LandingPage() {
                 <Link href="/dashboard" className="hover:text-white transition-colors">Leaderboards</Link>
               </li>
               <li>
-                <Link href="/wallet" className="hover:text-white transition-colors">StudyRush Coins</Link>
+                <Link href="/wallet" className="hover:text-white transition-colors">Kisa Go Coins</Link>
               </li>
               <li>
                 <span className="inline-flex items-center gap-1.5 text-[#34D399]">
@@ -888,7 +888,7 @@ export default function LandingPage() {
         </div>
 
         <div className="mt-8 flex flex-col items-center justify-between gap-4 border-t border-zinc-800/80 py-6 text-xs text-zinc-500 sm:flex-row">
-          <p>© {new Date().getFullYear()} StudyRush. All rights reserved.</p>
+          <p>© {new Date().getFullYear()} Kisa Go. All rights reserved.</p>
           <div className="flex gap-4">
             <Link href="#" className="hover:text-zinc-400 transition-colors">Privacy</Link>
             <Link href="#" className="hover:text-zinc-400 transition-colors">Terms</Link>

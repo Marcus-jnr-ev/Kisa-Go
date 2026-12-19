@@ -17,7 +17,7 @@ export const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
       primary:
         'bg-gradient-to-r from-indigo-600 via-violet-600 to-purple-600 hover:from-indigo-500 hover:via-violet-500 hover:to-purple-500 text-white shadow-lg shadow-indigo-600/25 active:scale-[0.98]',
       secondary:
-        'bg-zinc-900/90 hover:bg-zinc-800 text-zinc-100 border border-zinc-800 shadow-sm active:scale-[0.98]',
+        'bg-white hover:bg-zinc-50 text-zinc-800 border border-zinc-200 shadow-sm active:scale-[0.98]',
       outline:
         'bg-transparent border border-indigo-500/30 hover:border-indigo-500/80 text-indigo-300 hover:bg-indigo-500/10 active:scale-[0.98]',
       ghost: 'bg-transparent hover:bg-zinc-800/70 text-zinc-300 hover:text-white',

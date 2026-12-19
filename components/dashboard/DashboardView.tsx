@@ -5,12 +5,15 @@ import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import {
   ArrowRight,
+  ArrowUpRight,
   BookOpen,
   ChevronDown,
   CircleHelp,
+  Coins,
   Crown,
   Flame,
   Gamepad2,
+  Hand,
   LayoutDashboard,
   LogOut,
   Menu,
@@ -97,21 +100,21 @@ export function DashboardView({
   };
 
   return (
-    <div className="min-h-screen bg-[#0B1020] text-[#F8FAFC] lg:flex">
+    <div className="min-h-screen bg-[#F3F7FB] text-[#212226] lg:flex">
       {/* ─────────────────────────────────────────────────────────────
           SIDEBAR (MATCHING ATTACHED IMAGE)
-          - Logo: StudyRush with lightning bolt
+          - Logo: Kisa Go with lightning bolt
           - Nav: Dashboard (active), Tournaments, My Wallet, Study Materials, Leaderboard
           - Profile removed (as requested by user)
           - Bottom: Settings, Log out
          ───────────────────────────────────────────────────────────── */}
-      <aside className="fixed inset-y-0 left-0 z-40 hidden w-[240px] flex-col border-r border-[#1B253D] bg-[#0B1020] px-4 py-6 lg:flex">
+      <aside className="fixed inset-y-0 left-0 z-40 hidden w-[240px] flex-col border-r border-zinc-200 bg-white px-4 py-6 lg:flex">
         {/* Brand Logo */}
         <Link href="/dashboard" className="mb-8 flex items-center gap-3 px-2 transition-opacity hover:opacity-90">
           <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-br from-[#7C5CFC] to-[#4F46E5] shadow-lg shadow-[#7C5CFC]/30">
             <Zap className="h-4 w-4 text-white fill-white" />
           </div>
-          <span className="text-xl font-black tracking-tight text-white">StudyRush</span>
+          <span className="text-xl font-black tracking-tight text-white">Kisa Go</span>
         </Link>
 
         {/* Navigation Items */}
@@ -160,20 +163,20 @@ export function DashboardView({
          ───────────────────────────────────────────────────────────── */}
       <div className="min-w-0 flex-1 lg:pl-[240px]">
         {/* Mobile Top Bar */}
-        <header className="sticky top-0 z-30 flex h-16 items-center justify-between border-b border-[#1B253D] bg-[#0B1020]/95 px-4 backdrop-blur-xl sm:px-8 lg:hidden">
+        <header className="sticky top-0 z-30 flex h-16 items-center justify-between border-b border-zinc-200 bg-white/95 px-4 backdrop-blur-xl sm:px-8 lg:hidden">
           <Link href="/dashboard" className="flex items-center gap-2.5">
             <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-[#7C5CFC]">
               <Zap className="h-4 w-4 text-white fill-white" />
             </div>
-            <span className="text-lg font-black text-white">StudyRush</span>
+            <span className="text-lg font-black text-zinc-900">Kisa Go</span>
           </Link>
           <div className="flex items-center gap-3">
             <Link
               href="/wallet"
               className="flex items-center gap-1.5 rounded-full border border-[#7C5CFC]/30 bg-[#141B2D] px-3 py-1 text-xs font-bold text-amber-300"
             >
-              <span>🪙</span>
-              <span>{coinBalance.toLocaleString()}</span>
+              <Coins className="h-4 w-4 text-amber-300" aria-hidden="true" />
+              <span className="font-mono tabular-nums">{coinBalance.toLocaleString()}</span>
             </Link>
             <Link
               href="/profile"
@@ -183,7 +186,7 @@ export function DashboardView({
             </Link>
             <button
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-              className="rounded-lg border border-[#1B253D] p-1.5 text-zinc-300 hover:text-white"
+              className="rounded-lg border border-zinc-200 p-1.5 text-zinc-600 hover:text-zinc-900"
               aria-label="Toggle menu"
             >
               {mobileMenuOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
@@ -193,14 +196,14 @@ export function DashboardView({
 
         {/* Mobile Navigation Dropdown */}
         {mobileMenuOpen && (
-          <div className="border-b border-[#1B253D] bg-[#141B2D] p-4 lg:hidden">
+          <div className="border-b border-zinc-200 bg-white p-4 lg:hidden">
             <nav className="space-y-1">
               {sidebarNavigation.map(({ href, label, icon: Icon }) => (
                 <Link
                   key={label}
                   href={href}
                   onClick={() => setMobileMenuOpen(false)}
-                  className="flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-semibold text-zinc-200 hover:bg-[#0B1020]"
+                  className="flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-semibold text-zinc-700 hover:bg-zinc-100"
                 >
                   <Icon className="h-4 w-4 text-[#7C5CFC]" />
                   <span>{label}</span>
@@ -209,14 +212,14 @@ export function DashboardView({
               <Link
                 href="/profile"
                 onClick={() => setMobileMenuOpen(false)}
-                className="flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-semibold text-zinc-200 hover:bg-[#0B1020]"
+                className="flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-semibold text-zinc-700 hover:bg-zinc-100"
               >
                 <Settings className="h-4 w-4 text-[#7C5CFC]" />
                 <span>Settings</span>
               </Link>
               <button
                 onClick={handleSignOut}
-                className="flex w-full items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-semibold text-rose-300 hover:bg-[#0B1020]"
+                className="flex w-full items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-semibold text-rose-600 hover:bg-zinc-100"
               >
                 <LogOut className="h-4 w-4" />
                 <span>Log out</span>
@@ -230,8 +233,12 @@ export function DashboardView({
           {/* Header Row: Greeting & Top Right Controls */}
           <div className="mb-8 flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
             <div>
-              <h1 className="text-2xl font-black text-white sm:text-3xl">
-                {greeting}, {firstName} 👋
+              <h1 className="text-2xl font-black text-zinc-900 sm:text-3xl">
+                {greeting}, {firstName}{' '}
+                <Hand
+                  className="inline h-5 w-5 align-[-0.2em] text-amber-300 sm:h-6 sm:w-6"
+                  aria-hidden="true"
+                />
               </h1>
               <p className="mt-1 text-sm font-medium text-[#94A3B8]">
                 Keep going! You&apos;re doing great!
@@ -246,9 +253,9 @@ export function DashboardView({
                 title="View your wallet balance and coin transactions"
               >
                 <span className="flex h-5 w-5 items-center justify-center rounded-full bg-amber-400/20 text-xs text-amber-300">
-                  🪙
+                  <Coins className="h-4 w-4" aria-hidden="true" />
                 </span>
-                <span>{coinBalance.toLocaleString()} coins</span>
+                <span className="font-mono tabular-nums">{coinBalance.toLocaleString()} coins</span>
                 <ChevronDown className="h-4 w-4 text-[#94A3B8] transition-transform group-hover:translate-y-0.5" />
               </Link>
 
@@ -286,8 +293,8 @@ export function DashboardView({
                   <Flame className="h-5 w-5 fill-white text-white" />
                 </div>
                 <div>
-                  <div className="text-xl font-black text-white">Level {currentLevel}</div>
-                  <div className="text-xs text-[#94A3B8]">Next level at {nextLevelXp} XP</div>
+                  <div className="font-mono tabular-nums text-xl font-black text-white">Level {currentLevel}</div>
+                  <div className="text-xs text-[#94A3B8]">Next level at <span className="font-mono tabular-nums">{nextLevelXp} XP</span></div>
                 </div>
               </div>
 
@@ -307,10 +314,10 @@ export function DashboardView({
                 <Monitor className="h-5 w-5 text-[#7C5CFC]/80" />
               </div>
 
-              <div className="mt-3 text-3xl font-black text-white">{tournamentCount}</div>
+              <div className="mt-3 font-mono tabular-nums text-3xl font-black text-white">{tournamentCount}</div>
 
               <div className="mt-3 flex items-center gap-1.5 text-xs font-semibold text-[#34D399]">
-                <span>↗</span>
+                <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
                 <span>+2 this week</span>
               </div>
             </div>
@@ -322,10 +329,10 @@ export function DashboardView({
                 <Crown className="h-5 w-5 text-[#A78BFA]" />
               </div>
 
-              <div className="mt-3 text-3xl font-black text-white">{winRatePercent}%</div>
+              <div className="mt-3 font-mono tabular-nums text-3xl font-black text-white">{winRatePercent}%</div>
 
               <div className="mt-3 flex items-center gap-1.5 text-xs font-semibold text-[#34D399]">
-                <span>↗</span>
+                <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
                 <span>+12% this week</span>
               </div>
             </div>

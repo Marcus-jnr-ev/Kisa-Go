@@ -63,7 +63,7 @@ export const LobbyView: React.FC<LobbyViewProps> = ({
             Room Code
           </span>
           <div className="flex items-center gap-3">
-            <span className="text-3xl font-black tracking-widest text-violet-300 font-mono">
+            <span className="font-mono tabular-nums text-3xl font-black tracking-widest text-violet-300">
               {tournament.code}
             </span>
             <button
@@ -85,7 +85,7 @@ export const LobbyView: React.FC<LobbyViewProps> = ({
             <Users className="w-4 h-4 text-indigo-400" />
             <h2 className="text-base font-bold text-white">Players</h2>
           </div>
-          <Badge variant="blue">
+          <Badge variant="blue" className="font-mono tabular-nums">
             {players.length} / 10 Joined
           </Badge>
         </div>

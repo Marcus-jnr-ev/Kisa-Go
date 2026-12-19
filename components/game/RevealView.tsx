@@ -58,7 +58,7 @@ export const RevealView: React.FC<RevealViewProps> = ({
         </div>
 
         <div className="pt-2 text-xs text-slate-400">
-          Next question starting in <span className="font-bold text-violet-300 font-mono">{revealSecondsLeft}s</span>...
+          Next question starting in <span className="font-mono tabular-nums font-bold text-violet-300">{revealSecondsLeft}s</span>...
         </div>
       </Card>
 
@@ -82,7 +82,7 @@ export const RevealView: React.FC<RevealViewProps> = ({
                 className="flex items-center justify-between p-3 rounded-xl bg-slate-900/60 border border-slate-800"
               >
                 <div className="flex items-center gap-3">
-                  <span className={`font-mono font-bold text-xs w-5 text-center ${
+                  <span className={`font-mono tabular-nums font-bold text-xs w-5 text-center ${
                     rank === 0 ? 'text-amber-400' : rank === 1 ? 'text-slate-300' : rank === 2 ? 'text-amber-600' : 'text-slate-500'
                   }`}>
                     #{rank + 1}
@@ -98,7 +98,7 @@ export const RevealView: React.FC<RevealViewProps> = ({
                       {entry.isCorrect ? '+100' : '+0'}
                     </span>
                   )}
-                  <span className="font-bold text-sm font-mono text-violet-300">
+                  <span className="font-mono tabular-nums font-bold text-sm text-violet-300">
                     {entry.score} pts
                   </span>
                 </div>

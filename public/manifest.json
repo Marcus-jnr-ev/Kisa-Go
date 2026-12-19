@@ -1,11 +1,11 @@
 {
-  "name": "StudyRush",
-  "short_name": "StudyRush",
+  "name": "Kisa Go",
+  "short_name": "Kisa Go",
   "description": "Mobile‑first PWA where students create quiz tournaments from PDFs.",
   "start_url": ".",
   "display": "standalone",
   "theme_color": "#7c3aed",
-  "background_color": "#0B0F19",
+  "background_color": "#F3F7FB",
   "icons": [
     {
       "src": "/icon-192.png",

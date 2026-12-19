@@ -34,7 +34,7 @@ export default function CreateTournamentPage() {
   const [failureStage, setFailureStage] = useState<'upload' | 'generation'>('upload');
   const [retrying, setRetrying] = useState(false);
 
-  // ---------- 1️⃣ Create tournament shell ----------
+  // ---------- Step 1: Create tournament shell ----------
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setError(null);
@@ -63,7 +63,7 @@ export default function CreateTournamentPage() {
     }
   };
 
-  // ---------- 2️⃣ PDF upload + 3️⃣ Generation ----------
+  // ---------- Steps 2 and 3: PDF upload and generation ----------
   const uploadAndGenerate = async (file: File) => {
     if (!tournamentId) {
       setError('Tournament not initialized.');
@@ -289,7 +289,10 @@ export default function CreateTournamentPage() {
         <CheckCircle2 className="w-8 h-8 text-emerald-400" />
       </div>
       <div>
-        <p className="text-lg font-bold text-emerald-300">Questions Ready! 🎉</p>
+        <p className="text-lg font-bold text-emerald-300">
+          Questions Ready!
+          <Sparkles className="ml-1 inline h-4 w-4 align-[-0.125em] text-emerald-300" aria-hidden="true" />
+        </p>
         <p className="text-xs text-slate-400 mt-1">
           Your tournament is set up and waiting for players
         </p>
@@ -297,7 +300,7 @@ export default function CreateTournamentPage() {
       {roomCode && (
         <div className="p-3 rounded-xl bg-slate-800/60 border border-slate-700/60">
           <p className="text-xs text-slate-500 mb-1">Room Code</p>
-          <p className="text-2xl font-bold tracking-[0.15em] text-white">{roomCode}</p>
+          <p className="font-mono tabular-nums text-2xl font-bold tracking-[0.15em] text-white">{roomCode}</p>
         </div>
       )}
       <Button
@@ -328,14 +331,14 @@ export default function CreateTournamentPage() {
   };
 
   return (
-    <main className="min-h-screen bg-[#0a0b1a] text-slate-100 flex flex-col items-center justify-center p-4">
+    <main className="min-h-screen bg-[#F3F7FB] text-[#212226] flex flex-col items-center justify-center p-4">
       {/* Background glow */}
       <div className="fixed top-0 left-1/2 -translate-x-1/2 w-[600px] h-[400px] bg-gradient-to-br from-violet-600/15 via-indigo-600/10 to-purple-500/8 blur-[140px] pointer-events-none -z-10" />
 
       <div className="w-full max-w-md space-y-6 animate-fade-in">
         <Link
           href="/dashboard"
-          className="inline-flex items-center gap-2 text-sm text-slate-400 hover:text-white transition-colors group"
+          className="inline-flex items-center gap-2 text-sm text-zinc-500 hover:text-zinc-900 transition-colors group"
         >
           <ArrowLeft className="w-4 h-4 group-hover:-translate-x-0.5 transition-transform" />
           Back to Dashboard
@@ -347,7 +350,7 @@ export default function CreateTournamentPage() {
             <Badge variant="purple" className="mx-auto">
               <Sparkles className="w-3.5 h-3.5" /> AI-Powered Quiz
             </Badge>
-            <h1 className="text-2xl font-bold tracking-tight text-white">
+            <h1 className="text-2xl font-bold tracking-tight text-zinc-900">
               {stepTitles[step]}
             </h1>
             <p className="text-xs text-slate-400">{stepDescriptions[step]}</p>

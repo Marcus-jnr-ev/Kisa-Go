@@ -36,7 +36,7 @@ const features = [
     icon: BrainCircuit,
     eyebrow: '02 / CREATE',
     title: 'AI powered',
-    description: 'Bring your notes. StudyRush turns your course material into focused, ready-to-play questions.',
+    description: 'Bring your notes. Kisa Go turns your course material into focused, ready-to-play questions.',
     color: 'text-violet-300',
     border: 'border-violet-300/25',
     glow: 'from-violet-400/15',
@@ -70,20 +70,20 @@ const answerOptions = [
 
 export function LandingExperience() {
   return (
-    <main className="w-full overflow-hidden bg-[#070a18] text-[#f8faff]">
+    <main className="w-full overflow-hidden bg-[#F3F7FB] text-[#212226]">
       <section id="top" className="relative isolate min-h-[760px] overflow-hidden border-b border-white/10 lg:min-h-[820px]">
-        <div className="absolute inset-0 -z-20 bg-[#080b1e] bg-[url('/studyrush-study-scene.png')] bg-cover bg-[center_42%]" />
+        <div className="absolute inset-0 -z-20 bg-[#F3F7FB] bg-[url('/kisa-go-study-scene.png')] bg-cover bg-[center_42%]" />
         <div className="absolute inset-0 -z-10 bg-[linear-gradient(90deg,#070a18_0%,rgba(7,10,24,0.97)_27%,rgba(7,10,24,0.78)_50%,rgba(7,10,24,0.18)_100%)]" />
         <div className="absolute inset-0 -z-10 bg-[linear-gradient(0deg,#070a18_0%,transparent_35%,rgba(7,10,24,0.18)_100%)]" />
 
         <div className="mx-auto flex min-h-[760px] max-w-[1500px] flex-col px-5 sm:px-9 lg:min-h-[820px] lg:px-14">
           <header className="flex items-center justify-between gap-5 border-b border-white/10 py-6">
-            <Link href="/" className="group flex shrink-0 items-center gap-3" aria-label="StudyRush home">
+            <Link href="/" className="group flex shrink-0 items-center gap-3" aria-label="Kisa Go home">
               <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-[#754bff] shadow-[0_0_34px_rgba(117,75,255,0.55)]">
                 <Zap className="h-6 w-6 fill-white text-white" />
               </span>
               <span className="text-2xl font-black tracking-tight sm:text-3xl">
-                Study<span className="text-[#a88bff]">Rush</span>
+                Kisa <span className="text-[#a88bff]">Go</span>
               </span>
             </Link>
 
@@ -150,10 +150,10 @@ export function LandingExperience() {
                   ].map((player) => (
                     <div key={player.name} className="flex items-center justify-between border-b border-white/10 pb-3">
                       <div className="flex items-center gap-3">
-                        <span className={`font-mono text-xs ${player.color}`}>{player.rank}</span>
+                        <span className={`font-mono tabular-nums text-xs ${player.color}`}>{player.rank}</span>
                         <span className="text-sm font-semibold">{player.name}</span>
                       </div>
-                      <span className="font-mono text-xs text-violet-200">{player.score}</span>
+                      <span className="font-mono tabular-nums text-xs text-violet-200">{player.score}</span>
                     </div>
                   ))}
                 </div>
@@ -229,7 +229,7 @@ export function LandingExperience() {
                         <p className="truncate text-xs font-semibold">{player.name}</p>
                         <div className="mt-1 h-1 w-full bg-white/10"><div className="h-full bg-violet-400" style={{ width: `${95 - index * 12}%` }} /></div>
                       </div>
-                      <span className="font-mono text-[10px] text-slate-300">{player.pts}</span>
+                      <span className="font-mono tabular-nums text-[10px] text-slate-300">{player.pts}</span>
                     </div>
                   ))}
                 </div>
@@ -247,7 +247,7 @@ export function LandingExperience() {
         <div className="mx-auto max-w-[1320px]">
           <div className="mb-9 flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
             <div>
-              <p className="text-xs font-bold uppercase tracking-[0.22em] text-[#9e83ff]">Why StudyRush</p>
+              <p className="text-xs font-bold uppercase tracking-[0.22em] text-[#9e83ff]">Why Kisa Go</p>
               <h2 className="mt-3 text-3xl font-black sm:text-4xl">Your next study session, upgraded.</h2>
             </div>
             <p className="max-w-sm text-sm leading-6 text-slate-400">The tools to make learning more social, focused, and rewarding.</p>
@@ -289,7 +289,7 @@ export function LandingExperience() {
         <div className="mx-auto flex max-w-[1320px] flex-col items-start justify-between gap-6 sm:flex-row sm:items-center">
           <Link href="/" className="flex items-center gap-2.5 text-lg font-black">
             <Zap className="h-5 w-5 fill-violet-400 text-violet-400" />
-            Study<span className="text-[#a88bff]">Rush</span>
+            Kisa <span className="text-[#a88bff]">Go</span>
           </Link>
           <nav aria-label="Footer" className="flex flex-wrap gap-x-6 gap-y-3 text-xs text-slate-400">
             <Link href="/auth/signup" className="transition hover:text-white">Host a game</Link>
@@ -297,7 +297,7 @@ export function LandingExperience() {
             <Link href="/auth/signup" className="transition hover:text-white">Wallet</Link>
             <Link href="/auth/signin" className="transition hover:text-white">Log in</Link>
           </nav>
-          <p className="text-xs text-slate-500">StudyRush © {new Date().getFullYear()}</p>
+          <p className="text-xs text-slate-500">Kisa Go © {new Date().getFullYear()}</p>
         </div>
       </footer>
     </main>

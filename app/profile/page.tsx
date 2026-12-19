@@ -14,7 +14,7 @@ export default async function ProfilePage() {
   const displayName = user.user_metadata?.full_name || user.email?.split('@')[0] || 'Student';
 
   return (
-    <main className="min-h-screen w-full bg-[#07101f] px-4 py-8 text-[#f8fafc] sm:px-7">
+    <main className="min-h-screen w-full bg-[#F3F7FB] px-4 py-8 text-[#212226] sm:px-7">
       <div className="mx-auto max-w-3xl">
         <Link href="/dashboard" className="mb-6 inline-flex items-center gap-2 text-sm text-slate-400 transition hover:text-white">
           <ArrowLeft className="h-4 w-4" /> Back to Dashboard
@@ -25,7 +25,7 @@ export default async function ProfilePage() {
               {displayName.slice(0, 1).toUpperCase()}
             </span>
             <div>
-              <p className="text-xs text-slate-400">StudyRush account</p>
+              <p className="text-xs text-slate-400">Kisa Go account</p>
               <h1 className="mt-1 text-2xl font-bold">{displayName}</h1>
             </div>
           </div>

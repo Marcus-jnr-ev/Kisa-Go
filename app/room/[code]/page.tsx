@@ -28,11 +28,11 @@ export default function RoomPage({ params }: RoomPageProps) {
 
   if (room.loading) {
     return (
-      <main className="min-h-screen bg-[#0B0F19] text-slate-100 flex flex-col items-center justify-center p-4">
+      <main className="min-h-screen bg-[#F3F7FB] text-[#212226] flex flex-col items-center justify-center p-4">
         <div className="flex flex-col items-center space-y-4">
           <RefreshCw className="w-8 h-8 text-violet-400 animate-spin" />
           <p className="text-sm font-semibold text-slate-300">
-            Connecting to StudyRush Room <span className="font-mono text-violet-300">{code.toUpperCase()}</span>...
+            Connecting to Kisa Go Room <span className="font-mono text-violet-300">{code.toUpperCase()}</span>...
           </p>
         </div>
       </main>
@@ -41,7 +41,7 @@ export default function RoomPage({ params }: RoomPageProps) {
 
   if (room.error || !room.tournament) {
     return (
-      <main className="min-h-screen bg-[#0B0F19] text-slate-100 flex flex-col items-center justify-center p-4">
+      <main className="min-h-screen bg-[#F3F7FB] text-[#212226] flex flex-col items-center justify-center p-4">
         <div className="w-full max-w-md space-y-6">
           <Link
             href="/"
@@ -68,7 +68,7 @@ export default function RoomPage({ params }: RoomPageProps) {
   }
 
   return (
-    <main className="min-h-screen bg-[#0B0F19] text-slate-100 flex flex-col justify-between p-4 sm:p-6">
+    <main className="min-h-screen bg-[#F3F7FB] text-[#212226] flex flex-col justify-between p-4 sm:p-6">
       {/* Background ambient gradient glow */}
       <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[600px] h-[350px] bg-gradient-to-tr from-violet-600/15 via-indigo-600/10 to-blue-500/10 blur-[120px] pointer-events-none -z-10" />
 
@@ -76,12 +76,12 @@ export default function RoomPage({ params }: RoomPageProps) {
       <header className="w-full max-w-md mx-auto flex items-center justify-between py-2 border-b border-slate-800/60 pb-3 mb-4">
         <Link href="/" className="text-base font-black tracking-tight text-white flex items-center gap-1.5">
           <span className="w-2 h-2 rounded-full bg-violet-400 animate-pulse" />
-          StudyRush
+          Kisa Go
         </Link>
 
         <div className="flex items-center gap-2 text-xs text-slate-400 font-mono">
           <span>Room:</span>
-          <span className="font-bold text-violet-300 font-mono tracking-wider">{room.tournament.code}</span>
+          <span className="font-mono tabular-nums font-bold text-violet-300 tracking-wider">{room.tournament.code}</span>
         </div>
       </header>
 
