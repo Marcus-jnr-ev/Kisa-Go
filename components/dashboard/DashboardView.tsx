@@ -262,7 +262,7 @@ export function DashboardView({
 
               <Link
                 href="/profile"
-                className="flex h-10 w-10 items-center justify-center rounded-full border-2 border-[#FF5A00]/40 bg-gradient-to-br from-[#FF5A00] via-[#E04F00] to-[#3b82f6] text-sm font-black text-white shadow-lg shadow-[#FF5A00]/30 transition-all hover:scale-105 hover:border-[#FF5A00]"
+                className="flex h-10 w-10 items-center justify-center rounded-full border-2 border-[#FF5A00] bg-white text-sm font-black text-[#FF5A00] shadow-sm transition-all hover:scale-105 hover:border-[#E04F00] hover:bg-[#FFF4ED]"
                 title={`Profile: ${displayName}`}
                 aria-label="Open profile"
               >

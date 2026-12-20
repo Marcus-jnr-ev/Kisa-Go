@@ -8,6 +8,7 @@ import { Button } from '@/components/ui/button';
 
 export function Navbar() {
   const pathname = usePathname();
+  const isAuthPage = pathname === '/auth/signin' || pathname === '/auth/signup';
 
   // Hide global navigation where the page has its own focused layout.
   if (
@@ -15,6 +16,7 @@ export function Navbar() {
     pathname?.startsWith('/dashboard') ||
     pathname?.startsWith('/room') ||
     pathname?.startsWith('/join') ||
+    pathname?.startsWith('/create') ||
     pathname?.startsWith('/wallet') ||
     pathname?.startsWith('/profile')
   ) {
@@ -34,11 +36,13 @@ export function Navbar() {
           />
         </Link>
 
-        <nav className="hidden items-center gap-6 text-sm text-zinc-600 md:flex">
-          <Link href="/create" className="transition-colors hover:text-sky-700">Create</Link>
-          <Link href="/join" className="transition-colors hover:text-sky-700">Join</Link>
-          <Link href="/wallet" className="transition-colors hover:text-sky-700">Wallet</Link>
-        </nav>
+        {!isAuthPage && (
+          <nav className="hidden items-center gap-6 text-sm text-zinc-600 md:flex">
+            <Link href="/create" className="transition-colors hover:text-sky-700">Create</Link>
+            <Link href="/join" className="transition-colors hover:text-sky-700">Join</Link>
+            <Link href="/wallet" className="transition-colors hover:text-sky-700">Wallet</Link>
+          </nav>
+        )}
 
         <div className="flex items-center gap-2">
           <Link href="/auth/signin" className="hidden text-sm font-medium text-[#5F6368] transition-colors hover:text-[#212226] sm:inline-flex">
