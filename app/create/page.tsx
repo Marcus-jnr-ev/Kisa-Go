@@ -14,6 +14,7 @@ import { Input } from '@/components/ui/input';
 import { Badge } from '@/components/ui/badge';
 import { createTournamentShellAction } from '@/lib/game/actions';
 import { persistRoomSession } from '@/lib/game/session';
+import { CREATE_TOURNAMENT_COST } from '@/lib/coins/config';
 
 type Step = 'form' | 'upload' | 'generate' | 'ready' | 'error';
 
@@ -61,6 +62,10 @@ export default function CreateTournamentPage() {
         maxPlayers,
         questionCount
       );
+      if (!shell.success) {
+        setError(shell.message);
+        return;
+      }
       setTournamentId(shell.tournamentId);
       setRoomCode(shell.code);
       persistRoomSession(shell.tournamentId, shell.playerId);
@@ -237,7 +242,7 @@ export default function CreateTournamentPage() {
         {submitting ? (
           <><Loader2 className="w-4 h-4 animate-spin" /> Creating Room…</>
         ) : (
-          <><Trophy className="w-4 h-4" /> Create Tournament Room</>
+          <><Trophy className="w-4 h-4" /> Create Tournament Room · {CREATE_TOURNAMENT_COST} coins</>
         )}
       </Button>
     </form>

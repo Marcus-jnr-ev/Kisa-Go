@@ -58,7 +58,10 @@ export interface LeaderboardEntry {
 
 export interface ITournamentEngine {
   createTournament(name: string, hostNickname: string): Promise<{ tournamentId: string; code: string; playerId: string }>;
-  joinTournament(code: string, nickname: string): Promise<{ tournamentId: string; code: string; playerId: string; reconnected: boolean }>;
+  joinTournament(code: string, nickname: string): Promise<
+    | { success: true; tournamentId: string; code: string; playerId: string; reconnected: boolean }
+    | { success: false; message: string }
+  >;
   startTournament(tournamentId: string): Promise<{ success: boolean }>;
   submitAnswer(tournamentId: string, questionId: string, selectedOptionIndex: number): Promise<{ answerId: string; submitted: boolean; is_correct: boolean; points_awarded: number }>;
   advanceQuestion(tournamentId: string): Promise<{ success: boolean; status: TournamentStatus; current_question_position: number }>;

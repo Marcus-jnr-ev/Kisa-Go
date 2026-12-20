@@ -386,7 +386,7 @@ export default function LandingPage() {
         {/* 4 Enlarged Placeholder Feature Cards in 2x2 Grid */}
         <div className="grid gap-6 md:grid-cols-2">
           {/* Card 1: Competitive */}
-          <div className="group relative overflow-hidden rounded-xl border border-[#E8EAED] bg-white p-6 text-[#212226] shadow-sm transition hover:-translate-y-0.5 hover:border-[#FF5A00]/40 hover:shadow-sm sm:p-8">
+          <div className="group relative min-w-0 overflow-hidden rounded-xl border border-[#E8EAED] bg-white p-6 text-[#212226] shadow-sm transition hover:-translate-y-0.5 hover:border-[#FF5A00]/40 hover:shadow-sm sm:p-8">
             <div className="absolute -right-12 -top-12 h-44 w-44 rounded-full bg-sky-400/10 blur-3xl transition-opacity group-hover:bg-sky-400/20" />
 
             <div className="relative space-y-5">
@@ -444,7 +444,7 @@ export default function LandingPage() {
           </div>
 
           {/* Card 2: AI Powered */}
-          <div className="group relative overflow-hidden rounded-xl border border-[#E8EAED] bg-white p-6 text-[#212226] shadow-sm transition hover:-translate-y-0.5 hover:border-[#FF5A00]/40 hover:shadow-sm sm:p-8">
+          <div className="group relative min-w-0 overflow-hidden rounded-xl border border-[#E8EAED] bg-white p-6 text-[#212226] shadow-sm transition hover:-translate-y-0.5 hover:border-[#FF5A00]/40 hover:shadow-sm sm:p-8">
             <div className="absolute -right-12 -top-12 h-44 w-44 rounded-full bg-[#38bdf8]/15 blur-3xl transition-opacity group-hover:bg-[#38bdf8]/30" />
 
             <div className="relative space-y-5">
@@ -475,11 +475,11 @@ export default function LandingPage() {
                 </div>
 
                 <div className="grid grid-cols-2 gap-2 text-[11px]">
-                  <div className="flex items-center gap-2 rounded-lg border border-zinc-800 bg-[#141B2D]/60 px-2.5 py-1.5 text-zinc-400">
+                  <div className="flex min-w-0 items-center gap-2 rounded-lg border border-zinc-800 bg-[#141B2D]/60 px-2.5 py-1.5 text-zinc-400">
                     <span>A</span> Protein synthesis
                   </div>
-                  <div className="flex items-center gap-2 rounded-lg border border-[#34D399]/40 bg-[#34D399]/10 px-2.5 py-1.5 font-bold text-[#34D399]">
-                    <CheckCircle2 className="h-3.5 w-3.5" /> B Cellular respiration
+                  <div className="flex min-w-0 items-center gap-2 rounded-lg border border-[#34D399]/40 bg-[#34D399]/10 px-2.5 py-1.5 font-bold text-[#34D399]">
+                    <CheckCircle2 className="h-3.5 w-3.5 shrink-0" /> B Cellular respiration
                   </div>
                 </div>
               </div>
@@ -487,7 +487,7 @@ export default function LandingPage() {
           </div>
 
           {/* Card 3: Secure */}
-          <div className="group relative overflow-hidden rounded-xl border border-[#E8EAED] bg-white p-6 text-[#212226] shadow-sm transition hover:-translate-y-0.5 hover:border-[#FF5A00]/40 hover:shadow-sm sm:p-8">
+          <div className="group relative min-w-0 overflow-hidden rounded-xl border border-[#E8EAED] bg-white p-6 text-[#212226] shadow-sm transition hover:-translate-y-0.5 hover:border-[#FF5A00]/40 hover:shadow-sm sm:p-8">
             <div className="absolute -right-12 -top-12 h-44 w-44 rounded-full bg-[#34D399]/15 blur-3xl transition-opacity group-hover:bg-[#34D399]/30" />
 
             <div className="relative space-y-5">
@@ -501,7 +501,7 @@ export default function LandingPage() {
                 </span>
               </div>
 
-              <div>
+              <div className="min-w-0">
                 <h3 className="text-2xl font-black text-[#212226]">Secure</h3>
                 <p className="mt-1 text-base font-medium text-[#5F6368]">
                   Your data and answers are always protected
@@ -523,7 +523,7 @@ export default function LandingPage() {
                       <div className="font-semibold text-white">{item.title}</div>
                       <div className="text-[10px] text-zinc-400">{item.desc}</div>
                     </div>
-                    <span className="rounded-full bg-[#34D399]/15 px-2 py-0.5 text-[10px] font-bold text-[#34D399]">
+                    <span className="shrink-0 rounded-full bg-[#34D399]/15 px-2 py-0.5 text-[10px] font-bold text-[#34D399]">
                       {item.status}
                     </span>
                   </div>
@@ -533,7 +533,7 @@ export default function LandingPage() {
           </div>
 
           {/* Card 4: Mobile First */}
-          <div className="group relative overflow-hidden rounded-xl border border-[#E8EAED] bg-white p-6 text-[#212226] shadow-sm transition hover:-translate-y-0.5 hover:border-[#FF5A00]/40 hover:shadow-sm sm:p-8">
+          <div className="group relative min-w-0 overflow-hidden rounded-xl border border-[#E8EAED] bg-white p-6 text-[#212226] shadow-sm transition hover:-translate-y-0.5 hover:border-[#FF5A00]/40 hover:shadow-sm sm:p-8">
             <div className="absolute -right-12 -top-12 h-44 w-44 rounded-full bg-sky-400/10 blur-3xl transition-opacity group-hover:bg-sky-400/20" />
 
             <div className="relative space-y-5">
@@ -555,7 +555,7 @@ export default function LandingPage() {
 
               {/* Enlarged Placeholder UI Preview */}
               <div className="rounded-2xl border border-[#FF5A00]/20 bg-[#0B1020]/90 p-4">
-                <div className="grid grid-cols-3 gap-2 text-center">
+                <div className="grid grid-cols-1 gap-2 text-center min-[400px]:grid-cols-3">
                   <div className="rounded-xl border border-zinc-800 bg-[#141B2D]/80 p-2.5">
                     <div className="text-base font-bold text-white">60 FPS</div>
                     <div className="text-[10px] text-zinc-400">Zero Lag</div>
@@ -667,13 +667,13 @@ export default function LandingPage() {
           </div>
 
           {/* Right Side: The Iconic Glowing Trophy */}
-          <div className="flex items-center justify-center lg:col-span-5">
+          <div className="flex min-w-0 items-center justify-center lg:col-span-5">
             <div className="relative flex flex-col items-center">
               <div className="absolute -inset-4 rounded-full bg-gradient-to-tr from-[#FF5A00]/10 via-amber-500/10 to-[#38bdf8]/10 blur-2xl" />
 
-              <div className="relative flex h-80 w-80 items-center justify-center rounded-xl border border-[#E8EAED] bg-[#F3F7FB] shadow-sm sm:h-96 sm:w-96">
+              <div className="relative flex aspect-square w-full max-w-80 items-center justify-center rounded-xl border border-[#E8EAED] bg-[#F3F7FB] shadow-sm sm:max-w-96">
                 <svg
-                  className="h-64 w-64 drop-shadow-[0_15px_30px_rgba(245,158,11,0.35)]"
+                  className="h-4/5 w-4/5 drop-shadow-[0_15px_30px_rgba(245,158,11,0.35)]"
                   viewBox="0 0 240 240"
                   fill="none"
                   xmlns="http://www.w3.org/2000/svg"
@@ -838,7 +838,7 @@ export default function LandingPage() {
                 <Link href="/create" className="transition-colors hover:text-sky-700">Create Tournament</Link>
               </li>
               <li>
-                <Link href="/dashboard" className="transition-colors hover:text-sky-700">Leaderboards</Link>
+                <Link href="/leaderboard" className="transition-colors hover:text-sky-700">Leaderboards</Link>
               </li>
               <li>
                 <Link href="/wallet" className="transition-colors hover:text-sky-700">Kisa Go Coins</Link>

@@ -17,6 +17,7 @@ export function Navbar() {
     pathname?.startsWith('/room') ||
     pathname?.startsWith('/join') ||
     pathname?.startsWith('/create') ||
+    pathname?.startsWith('/leaderboard') ||
     pathname?.startsWith('/wallet') ||
     pathname?.startsWith('/profile')
   ) {

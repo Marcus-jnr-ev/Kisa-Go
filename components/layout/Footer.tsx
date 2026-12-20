@@ -5,8 +5,13 @@ import { usePathname } from 'next/navigation';
 export function Footer() {
   const pathname = usePathname();
 
-  // Hide global footer on landing page, dashboard and game rooms
-  if (pathname === '/' || pathname?.startsWith('/dashboard') || pathname?.startsWith('/room')) {
+  // Hide global footer on pages with a focused layout
+  if (
+    pathname === '/' ||
+    pathname?.startsWith('/dashboard') ||
+    pathname?.startsWith('/leaderboard') ||
+    pathname?.startsWith('/room')
+  ) {
     return null;
   }
 

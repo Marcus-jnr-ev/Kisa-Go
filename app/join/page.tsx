@@ -12,6 +12,7 @@ import { Badge } from '@/components/ui/badge';
 import { tournamentEngine } from '@/lib/game/engine';
 import { persistRoomSession } from '@/lib/game/session';
 import { createClient } from '@/lib/supabase/client';
+import { JOIN_TOURNAMENT_COST } from '@/lib/coins/config';
 
 interface TournamentJoinPreview {
   name: string;
@@ -106,6 +107,10 @@ export default function JoinTournamentPage() {
     try {
       setSubmitting(true);
       const res = await tournamentEngine.joinTournament(trimmedCode, trimmedNickname);
+      if (!res.success) {
+        setError(res.message);
+        return;
+      }
       persistRoomSession(res.tournamentId, res.playerId);
       router.push(`/room/${res.code}`);
     } catch (err: unknown) {
@@ -217,7 +222,7 @@ export default function JoinTournamentPage() {
               {submitting ? (
                 <><Loader2 className="w-4 h-4 animate-spin" /> Joining Room…</>
               ) : (
-                <><LogIn className="w-4 h-4" /> Join Tournament</>
+                <><LogIn className="w-4 h-4" /> Join Tournament · {JOIN_TOURNAMENT_COST} coin</>
               )}
             </Button>
           </form>

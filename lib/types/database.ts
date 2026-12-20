@@ -250,6 +250,17 @@ export interface Database {
         Args: { p_amount: number; p_reason: string };
         Returns: { balance: number };
       };
+      get_global_leaderboard: {
+        Args: Record<PropertyKey, never>;
+        Returns: {
+          player_rank: number;
+          nickname: string;
+          total_points: number;
+          wins: number;
+          completed_tournaments: number;
+          is_current_user: boolean;
+        }[];
+      };
     };
   };
 }

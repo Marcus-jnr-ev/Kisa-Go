@@ -90,9 +90,9 @@ export const FinalView: React.FC<FinalViewProps> = ({
         </div>
       </Card>
 
-      {/* Return to Home CTA */}
+      {/* Return to Dashboard CTA */}
       <div className="pt-2">
-        <Link href="/" className="w-full block">
+        <Link href="/dashboard" className="w-full block">
           <Button variant="primary" size="lg" className="w-full">
             Play Another Game
             <ArrowRight className="w-4 h-4" />

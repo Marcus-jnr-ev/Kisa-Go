@@ -37,26 +37,34 @@ export const createTournamentAction: ITournamentEngine['createTournament'] = asy
 };
 
 export const joinTournamentAction: ITournamentEngine['joinTournament'] = async (code, nickname) => {
-  const supabase = await createClient();
+  try {
+    const supabase = await createClient();
+    const { data, error } = await supabase.rpc('join_tournament', {
+      p_code: code.toUpperCase(),
+      p_nickname: nickname,
+    });
 
-  const { data, error } = await supabase.rpc('join_tournament', {
-    p_code: code.toUpperCase(),
-    p_nickname: nickname,
-  });
+    if (error) {
+      console.error('Failed to join tournament:', error);
+      return { success: false, message: error.message || 'Failed to join tournament.' };
+    }
 
-  if (error) {
-    console.error('Failed to join tournament:', error);
-    throw new Error(error.message || 'Failed to join tournament.');
+    const result = data as { tournament_id: string; code: string; player_id: string; reconnected: boolean };
+
+    return {
+      success: true,
+      tournamentId: result.tournament_id,
+      code: result.code,
+      playerId: result.player_id,
+      reconnected: result.reconnected,
+    };
+  } catch (err: unknown) {
+    console.error('Failed to join tournament:', err);
+    return {
+      success: false,
+      message: getErrorMessage(err, 'Failed to join tournament. Please try again.'),
+    };
   }
-
-  const result = data as { tournament_id: string; code: string; player_id: string; reconnected: boolean };
-
-  return {
-    tournamentId: result.tournament_id,
-    code: result.code,
-    playerId: result.player_id,
-    reconnected: result.reconnected,
-  };
 };
 
 export const startTournamentAction: ITournamentEngine['startTournament'] = async (tournamentId) => {
@@ -127,24 +135,39 @@ export const createTournamentShellAction = async (
   maxPlayers: number,
   questionCount: number
 ) => {
-  const supabase = await createClient();
-  const { data, error } = await supabase.rpc('create_tournament_shell', {
-    p_name: name,
-    p_host_nickname: hostNickname,
-    p_question_duration_seconds: questionDurationSeconds,
-    p_max_players: maxPlayers,
-    p_question_count: questionCount,
-  });
-  if (error) {
-    console.error('Failed to create tournament shell:', error);
-    throw new Error(error.message || 'Failed to create tournament shell.');
+  try {
+    const supabase = await createClient();
+    const { data, error } = await supabase.rpc('create_tournament_shell', {
+      p_name: name,
+      p_host_nickname: hostNickname,
+      p_question_duration_seconds: questionDurationSeconds,
+      p_max_players: maxPlayers,
+      p_question_count: questionCount,
+    });
+    if (error) {
+      console.error('Failed to create tournament shell:', error);
+      return {
+        success: false as const,
+        message: error.code === 'PGRST202'
+          ? 'Tournament setup is missing from the database. Apply the 20261219000000_tournament_configuration.sql migration in Supabase, then try again.'
+          : error.message || 'Failed to create tournament.',
+      };
+    }
+
+    const result = data as { tournament_id: string; code: string; player_id: string };
+    return {
+      success: true as const,
+      tournamentId: result.tournament_id,
+      code: result.code,
+      playerId: result.player_id,
+    };
+  } catch (err: unknown) {
+    console.error('Failed to create tournament shell:', err);
+    return {
+      success: false as const,
+      message: getErrorMessage(err, 'Failed to create tournament. Please try again.'),
+    };
   }
-  const result = data as { tournament_id: string; code: string; player_id: string };
-  return {
-    tournamentId: result.tournament_id,
-    code: result.code,
-    playerId: result.player_id,
-  };
 };
 
 /** Generates a signed upload URL for a PDF file belonging to a tournament. */

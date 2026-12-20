@@ -53,7 +53,7 @@ const sidebarNavigation = [
   { href: '/join', label: 'Tournaments', icon: Trophy },
   { href: '/wallet', label: 'My Wallet', icon: Wallet },
   { href: '/create', label: 'Study Materials', icon: BookOpen },
-  { href: '#leaderboard', label: 'Leaderboard', icon: Crown },
+  { href: '/leaderboard', label: 'Leaderboard', icon: Crown },
 ];
 
 export function DashboardView({
